@@ -76,16 +76,21 @@ src/
 - **Queues** (`QueueView`, `useQueue`): one server action `getQueue` fans out over `GET /v1/admin/support/cases?queue=`
   and `GET /v1/admin/support/stats` (tiles: open by priority, overdue, unassigned, mine, satisfaction of the last 30
   days). Reloaded every 15 s while the tab is visible (`usePolling`). `CaseTable` sorts as the API returns it (most
-  urgent first) and shows SLA due times (`formatDue`, overdue in red).
+  urgent first) and shows SLA due times (`formatDue`, overdue in red); its "Account" column carries an
+  *Account suspended* / *Account closed* badge (`requesterAccountState`, `ACCOUNT_STATE`).
 - **Case view** (`CaseDetail`, `useStaffCase`): `getCase` fans out over the case and its entries
   (`/cases/{id}/entries`, cursor `before`, `getOlderEntries`); reloaded every 5 s; entries merged by id. Public replies
   and internal notes look different (`EntryItem`: notes in amber with a lock).
 - **Composer** (`EntryComposer`, `useEntryComposer`): tabs "Reply to <name>" and "Internal note"; a reply also sets what
   happens next (`then`: pending, solved or open; default pending); Ctrl/⌘+Enter sends; `MacroPicker` inserts a saved
-  reply. Replying to an unassigned case assigns it to the agent (backend).
-- **Controls** (`CaseControls`): status, priority, assignee (`GET /v1/admin/support/agents`).
+  reply. Replying to an unassigned case assigns it to the agent (backend). Notes only (`notesOnlyBecause`, reason
+  shown) for internal cases and closed accounts (`canReachRequester`): the backend refuses replies to both.
+- **Controls** (`CaseControls`): status (`AGENT_STATUSES`: open, pending, on hold, solved; never closed, only
+  housekeeping closes; pending hidden when nobody can answer), priority (staff's choice stops the backend raising it
+  for the trip day), assignee (`GET /v1/admin/support/agents`).
 - **Requester panel** (`RequesterPanel`, `useRequesterPanel`): `GET /v1/admin/renters/{id}` or `/hosts/{id}` and the
-  requester's other cases (`/cases?requesterKind=&requesterId=`), cached per requester in the store.
+  requester's other cases (`/cases?requesterKind=&requesterId=`), cached per requester in the store. Captioned
+  "Requester" when the account opened the case and "About" when staff or the system did (`accountRole(origin)`).
 - **Open a case** (`OpenCaseDialog`, `useOpenCaseForm`): staff open a case for a renter or host (`POST /cases`), as a
   conversation with them or as an internal case they never see.
 

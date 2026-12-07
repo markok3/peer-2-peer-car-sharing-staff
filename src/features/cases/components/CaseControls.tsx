@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AGENT_STATUSES, PRIORITY, STATUS, type CasePriority, type CaseStatus } from "../models/caseEnums";
-import type { Agent, StaffCase } from "../models/StaffCase";
+import { canReachRequester, type Agent, type StaffCase } from "../models/StaffCase";
 
 type CaseControlsProps = {
   supportCase: StaffCase;
@@ -20,6 +20,8 @@ const NOBODY = "nobody";
 /** Status, priority and assignee of a case: each change is saved at once and written to the thread's history. */
 export function CaseControls({ supportCase, agents, saving, onAssign, onPriority, onStatus }: CaseControlsProps) {
   const closed = supportCase.status === "CLOSED";
+  // Pending means waiting for the requester: not when nobody can answer (internal case, closed account).
+  const statuses = canReachRequester(supportCase) ? AGENT_STATUSES : AGENT_STATUSES.filter((s) => s !== "PENDING");
   return (
     <Card>
       <CardHeader>
@@ -34,7 +36,8 @@ export function CaseControls({ supportCase, agents, saving, onAssign, onPriority
             </SelectTrigger>
             <SelectContent>
               {supportCase.status === "NEW" && <SelectItem value="NEW">{STATUS.NEW.label}</SelectItem>}
-              {AGENT_STATUSES.map((status) => (
+              {closed && <SelectItem value="CLOSED">{STATUS.CLOSED.label}</SelectItem>}
+              {statuses.map((status) => (
                 <SelectItem key={status} value={status}>
                   {STATUS[status].label}
                 </SelectItem>
