@@ -5,6 +5,7 @@ import type {
   CaseTopic,
   EntryAuthor,
   EntryVisibility,
+  RequesterAccountState,
   RequesterKind,
 } from "./caseEnums";
 
@@ -23,6 +24,7 @@ export type StaffCaseSummary = {
   requesterKind: RequesterKind;
   requesterId: string;
   requesterName: string;
+  requesterAccountState: RequesterAccountState | null;
   topic: CaseTopic;
   subject: string;
   priority: CasePriority;
@@ -53,6 +55,13 @@ export type StaffCase = Omit<StaffCaseSummary, "bookingId" | "satisfactionRating
   requesterRead: boolean;
   satisfaction: { rating: number; comment: string | null; ratedAt: string } | null;
 };
+
+/**
+ * Someone can read a reply: not an internal case and the account isn't closed. Otherwise staff only add notes, and
+ * the case can't wait for the requester (the backend refuses both).
+ */
+export const canReachRequester = (supportCase: Pick<StaffCase, "internal" | "requesterAccountState">) =>
+  !supportCase.internal && supportCase.requesterAccountState !== "CLOSED";
 
 /** A thread entry with internal notes (backend `StaffEntryResponse`). */
 export type StaffEntry = {
