@@ -4,6 +4,8 @@ export type RequesterKind = "RENTER" | "HOST";
 export type CaseStatus = "NEW" | "OPEN" | "PENDING" | "ON_HOLD" | "SOLVED" | "CLOSED";
 export type CasePriority = "URGENT" | "HIGH" | "NORMAL" | "LOW";
 export type CaseOrigin = "REQUESTER" | "STAFF" | "SYSTEM";
+/** What the account's owner reported about the requester's account; `null` on a case: usable. */
+export type RequesterAccountState = "SUSPENDED" | "CLOSED";
 export type EntryAuthor = "REQUESTER" | "AGENT" | "SYSTEM";
 export type EntryVisibility = "PUBLIC" | "INTERNAL";
 export type CaseTopic =
@@ -55,8 +57,19 @@ export const topicsFor = (kind: RequesterKind): CaseTopic[] =>
 
 export const KIND: Record<RequesterKind, string> = { RENTER: "Renter", HOST: "Host" };
 
-/** Statuses an agent can set by hand; NEW is only where a case starts. */
-export const AGENT_STATUSES: CaseStatus[] = ["OPEN", "PENDING", "ON_HOLD", "SOLVED", "CLOSED"];
+export const ACCOUNT_STATE: Record<RequesterAccountState, string> = {
+  SUSPENDED: "Account suspended",
+  CLOSED: "Account closed",
+};
+
+/**
+ * The account a case concerns: its "requester" when they opened it, otherwise the account it is "about" (cases staff
+ * or the system opened).
+ */
+export const accountRole = (origin: CaseOrigin) => (origin === "REQUESTER" ? "Requester" : "About");
+
+/** Statuses an agent can set by hand; NEW is only where a case starts, and only the system closes a case. */
+export const AGENT_STATUSES: CaseStatus[] = ["OPEN", "PENDING", "ON_HOLD", "SOLVED"];
 
 /** What an agent's reply may leave the case as ("Send and set pending"). */
 export const REPLY_THEN: CaseStatus[] = ["PENDING", "OPEN", "ON_HOLD", "SOLVED"];
