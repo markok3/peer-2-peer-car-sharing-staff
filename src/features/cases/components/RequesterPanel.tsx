@@ -1,0 +1,78 @@
+"use client";
+
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useRequesterPanel } from "../hooks/useRequesterPanel";
+import { KIND, type RequesterKind } from "../models/caseEnums";
+import { formatWhen } from "../models/time";
+import { StatusBadge } from "./CaseBadges";
+
+type RequesterPanelProps = { kind: RequesterKind; requesterId: string; name: string; caseId: string };
+
+/** Who wrote: the account as Renters or Hosts have it now, and their other cases. */
+export function RequesterPanel({ kind, requesterId, name, caseId }: RequesterPanelProps) {
+  const view = useRequesterPanel(kind, requesterId);
+  const others = view.cases.filter((other) => other.id !== caseId);
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center justify-between gap-2">
+          <span className="truncate">{name}</span>
+          <Badge variant="neutral-soft">{KIND[kind]}</Badge>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3 text-body-sm">
+        {view.loading ? (
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-4 w-1/2" />
+          </div>
+        ) : view.account ? (
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+            <dt className="text-muted-foreground">Email</dt>
+            <dd className="truncate">{view.account.email ?? "None"}</dd>
+            <dt className="text-muted-foreground">Account</dt>
+            <dd>{view.account.status}</dd>
+            {view.account.licenseVerified !== undefined && (
+              <>
+                <dt className="text-muted-foreground">License</dt>
+                <dd>{view.account.licenseVerified ? "Verified" : "Not verified"}</dd>
+              </>
+            )}
+            {view.account.phoneNumber !== undefined && (
+              <>
+                <dt className="text-muted-foreground">Phone</dt>
+                <dd>{view.account.phoneNumber ?? "None"}</dd>
+              </>
+            )}
+            <dt className="text-muted-foreground">Id</dt>
+            <dd className="truncate font-mono text-caption">{requesterId}</dd>
+          </dl>
+        ) : (
+          <p className="text-muted-foreground">The account couldn&apos;t be loaded.</p>
+        )}
+        <div className="flex flex-col gap-2">
+          <span className="text-caption font-medium text-muted-foreground">Other cases ({others.length})</span>
+          {others.length === 0 ? (
+            <span className="text-caption text-muted-foreground">None</span>
+          ) : (
+            <ul className="flex flex-col gap-1.5">
+              {others.slice(0, 8).map((other) => (
+                <li key={other.id} className="flex items-center justify-between gap-2">
+                  <Link href={`/cases/${other.id}`} className="truncate text-primary hover:underline">
+                    {other.subject}
+                  </Link>
+                  <span className="flex shrink-0 items-center gap-1.5 text-caption text-muted-foreground">
+                    {formatWhen(other.openedAt)} <StatusBadge status={other.status} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

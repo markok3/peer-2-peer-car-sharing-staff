@@ -1,0 +1,90 @@
+"use client";
+
+import { Lock, SendHorizontal } from "lucide-react";
+import { Controller } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Field, FieldError } from "@/components/ui/field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { MacroPicker } from "@/features/macros";
+import { cn } from "@/lib/utils";
+import { useEntryComposer, type ComposerMode } from "../hooks/useEntryComposer";
+import { REPLY_THEN, STATUS } from "../models/caseEnums";
+
+type EntryComposerProps = { caseId: string; internalCase: boolean; requesterName: string };
+
+/** Reply to the requester (and what the case becomes) or add an internal note; macros fill in the text. */
+export function EntryComposer({ caseId, internalCase, requesterName }: EntryComposerProps) {
+  const composer = useEntryComposer(caseId, internalCase);
+  const note = composer.mode === "note";
+  return (
+    <form
+      noValidate
+      onSubmit={composer.onSubmit}
+      className={cn("flex flex-col gap-3 border-t p-3", note ? "bg-warning-soft/40" : "bg-card")}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {composer.canReply ? (
+          <Tabs value={composer.mode} onValueChange={(value) => composer.setMode(value as ComposerMode)}>
+            <TabsList>
+              <TabsTrigger value="reply">Reply to {requesterName}</TabsTrigger>
+              <TabsTrigger value="note">
+                <Lock /> Internal note
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        ) : (
+          <span className="flex items-center gap-1 text-body-sm text-muted-foreground">
+            <Lock className="size-4" aria-hidden="true" /> Internal case: notes only, the account holder doesn&apos;t see it
+          </span>
+        )}
+        {!note && <MacroPicker onPick={composer.insert} />}
+      </div>
+      <Controller
+        name="text"
+        control={composer.form.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="gap-1">
+            <Textarea
+              {...field}
+              rows={4}
+              aria-label={note ? "Internal note" : `Reply to ${requesterName}`}
+              aria-invalid={fieldState.invalid}
+              placeholder={note ? "Only staff see notes." : `Write to ${requesterName}. Ctrl+Enter sends.`}
+              onKeyDown={composer.onKeyDown}
+              className="max-h-72 resize-y"
+            />
+            <FieldError errors={[fieldState.error]} />
+          </Field>
+        )}
+      />
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {!note && (
+          <Controller
+            name="then"
+            control={composer.form.control}
+            render={({ field }) => (
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger className="w-56" aria-label="After sending, set the case to">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {REPLY_THEN.map((status) => (
+                    <SelectItem key={status} value={status}>
+                      Then: {STATUS[status].label.toLowerCase()}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
+        )}
+        <Button type="submit" variant={note ? "outline" : "default"} disabled={composer.sending}>
+          {composer.sending ? <Spinner /> : note ? <Lock /> : <SendHorizontal />} {note ? "Add note" : "Send reply"}
+        </Button>
+      </div>
+    </form>
+  );
+}

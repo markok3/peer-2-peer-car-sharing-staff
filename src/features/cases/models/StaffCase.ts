@@ -1,0 +1,104 @@
+import type {
+  CaseOrigin,
+  CasePriority,
+  CaseStatus,
+  CaseTopic,
+  EntryAuthor,
+  EntryVisibility,
+  RequesterKind,
+} from "./caseEnums";
+
+/** A trip as Support has it (backend `CaseTripResponse`). */
+export type CaseTrip = {
+  bookingId: string;
+  carName: string | null;
+  startDate: string;
+  endDate: string;
+  status: string;
+};
+
+/** A row of a queue (backend `StaffCaseSummaryResponse`). */
+export type StaffCaseSummary = {
+  id: string;
+  requesterKind: RequesterKind;
+  requesterId: string;
+  requesterName: string;
+  topic: CaseTopic;
+  subject: string;
+  priority: CasePriority;
+  status: CaseStatus;
+  origin: CaseOrigin;
+  internal: boolean;
+  assigneeId: string | null;
+  assigneeName: string | null;
+  bookingId: string | null;
+  lastPreview: string | null;
+  lastAuthor: EntryAuthor | null;
+  lastActivityAt: string;
+  openedAt: string;
+  replyDueAt: string | null;
+  breached: boolean;
+  satisfactionRating: number | null;
+};
+
+/** A whole case (backend `StaffCaseResponse`): `trip` is how Booking sees it now, `tripAsOpened` the copy. */
+export type StaffCase = Omit<StaffCaseSummary, "bookingId" | "satisfactionRating"> & {
+  trip: CaseTrip | null;
+  tripAsOpened: CaseTrip | null;
+  awaitingReplySince: string | null;
+  firstRepliedAt: string | null;
+  solvedAt: string | null;
+  closedAt: string | null;
+  lastSequence: number;
+  requesterRead: boolean;
+  satisfaction: { rating: number; comment: string | null; ratedAt: string } | null;
+};
+
+/** A thread entry with internal notes (backend `StaffEntryResponse`). */
+export type StaffEntry = {
+  id: string;
+  sequence: number;
+  author: EntryAuthor;
+  authorId: string | null;
+  authorName: string | null;
+  visibility: EntryVisibility;
+  text: string;
+  writtenAt: string;
+};
+
+export type StaffEntryPage = { entries: StaffEntry[]; hasMore: boolean; oldestSequence: number | null };
+
+/** The numbers strip (backend `SupportStatsResponse`). */
+export type SupportStats = {
+  activeUrgent: number;
+  activeHigh: number;
+  activeNormal: number;
+  activeLow: number;
+  unassigned: number;
+  breached: number;
+  waitingOnRequester: number;
+  mine: number;
+  satisfactionAverage: number | null;
+  satisfactionCount: number;
+};
+
+export type Agent = { id: string; displayName: string; email: string | null; lastSeenAt: string };
+
+/** The requester's account as the account modules show it to staff (subset of the admin responses). */
+export type RequesterAccount = {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  status: string;
+  /** Renters: whether the driver's license is verified. */
+  licenseVerified?: boolean;
+  phoneNumber?: string | null;
+};
+
+/** Adds entries in order without duplicates (polling returns some again). */
+export function mergeEntries(current: StaffEntry[], incoming: StaffEntry[]): StaffEntry[] {
+  const bySequence = new Map(current.map((entry) => [entry.sequence, entry]));
+  incoming.forEach((entry) => bySequence.set(entry.sequence, entry));
+  return [...bySequence.values()].sort((a, b) => a.sequence - b.sequence);
+}
