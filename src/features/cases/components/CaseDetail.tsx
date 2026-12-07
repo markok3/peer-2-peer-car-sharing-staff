@@ -11,8 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 import { useStaffCase } from "../hooks/useStaffCase";
-import { TOPIC } from "../models/caseEnums";
-import type { CaseTrip } from "../models/StaffCase";
+import { TOPIC, accountRole } from "../models/caseEnums";
+import { canReachRequester, type CaseTrip } from "../models/StaffCase";
 import { formatDay, formatDue, formatWhen } from "../models/time";
 import { PriorityBadge, StatusBadge } from "./CaseBadges";
 import { CaseControls } from "./CaseControls";
@@ -122,7 +122,13 @@ export function CaseDetail({ caseId }: { caseId: string }) {
           ) : (
             <EntryComposer
               caseId={supportCase.id}
-              internalCase={supportCase.internal}
+              notesOnlyBecause={
+                supportCase.internal
+                  ? "Internal case: notes only, the account holder doesn't see it"
+                  : canReachRequester(supportCase)
+                    ? null
+                    : "The account is closed: notes only, nobody would read a reply"
+              }
               requesterName={supportCase.requesterName.split(" ")[0] ?? "them"}
             />
           )}
@@ -141,6 +147,8 @@ export function CaseDetail({ caseId }: { caseId: string }) {
             <TripCard now={supportCase.trip} asOpened={supportCase.tripAsOpened} />
           )}
           <RequesterPanel
+            role={accountRole(supportCase.origin)}
+            accountState={supportCase.requesterAccountState}
             kind={supportCase.requesterKind}
             requesterId={supportCase.requesterId}
             name={supportCase.requesterName}

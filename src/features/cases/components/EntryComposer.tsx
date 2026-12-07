@@ -13,11 +13,16 @@ import { cn } from "@/lib/utils";
 import { useEntryComposer, type ComposerMode } from "../hooks/useEntryComposer";
 import { REPLY_THEN, STATUS } from "../models/caseEnums";
 
-type EntryComposerProps = { caseId: string; internalCase: boolean; requesterName: string };
+type EntryComposerProps = {
+  caseId: string;
+  /** Notes only, and why: an internal case, or the account was closed. `null`: replies allowed. */
+  notesOnlyBecause: string | null;
+  requesterName: string;
+};
 
 /** Reply to the requester (and what the case becomes) or add an internal note; macros fill in the text. */
-export function EntryComposer({ caseId, internalCase, requesterName }: EntryComposerProps) {
-  const composer = useEntryComposer(caseId, internalCase);
+export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: EntryComposerProps) {
+  const composer = useEntryComposer(caseId, notesOnlyBecause !== null);
   const note = composer.mode === "note";
   return (
     <form
@@ -37,7 +42,7 @@ export function EntryComposer({ caseId, internalCase, requesterName }: EntryComp
           </Tabs>
         ) : (
           <span className="flex items-center gap-1 text-body-sm text-muted-foreground">
-            <Lock className="size-4" aria-hidden="true" /> Internal case: notes only, the account holder doesn&apos;t see it
+            <Lock className="size-4" aria-hidden="true" /> {notesOnlyBecause}
           </span>
         )}
         {!note && <MacroPicker onPick={composer.insert} />}

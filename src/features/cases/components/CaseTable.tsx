@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Bot, Building2, UserRound } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { KIND, TOPIC } from "../models/caseEnums";
+import { ACCOUNT_STATE, KIND, TOPIC } from "../models/caseEnums";
 import type { StaffCaseSummary } from "../models/StaffCase";
 import { formatDue, formatWhen } from "../models/time";
 import { PriorityBadge, StatusBadge } from "./CaseBadges";
 
-/** Cases as rows: priority, subject and the latest message, requester, status, assignee, reply due, activity. */
+/** Cases as rows: priority, subject and the latest message, the account, status, assignee, reply due, activity. */
 export function CaseTable({ cases, showDue = true }: { cases: StaffCaseSummary[]; showDue?: boolean }) {
   return (
     <div className="overflow-hidden rounded-xl border">
@@ -16,7 +17,7 @@ export function CaseTable({ cases, showDue = true }: { cases: StaffCaseSummary[]
           <TableRow>
             <TableHead className="w-24">Priority</TableHead>
             <TableHead>Case</TableHead>
-            <TableHead className="hidden md:table-cell">Requester</TableHead>
+            <TableHead className="hidden md:table-cell">Account</TableHead>
             <TableHead className="w-28">Status</TableHead>
             <TableHead className="hidden lg:table-cell">Assignee</TableHead>
             {showDue && <TableHead className="w-32">Reply due</TableHead>}
@@ -50,6 +51,11 @@ export function CaseTable({ cases, showDue = true }: { cases: StaffCaseSummary[]
                   )}
                   <span className="truncate">{row.requesterName}</span>
                   <span className="sr-only">({KIND[row.requesterKind]})</span>
+                  {row.requesterAccountState && (
+                    <Badge variant="destructive-soft" className="shrink-0">
+                      {ACCOUNT_STATE[row.requesterAccountState]}
+                    </Badge>
+                  )}
                 </span>
               </TableCell>
               <TableCell>
