@@ -5,23 +5,37 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRequesterPanel } from "../hooks/useRequesterPanel";
-import { KIND, type RequesterKind } from "../models/caseEnums";
+import { ACCOUNT_STATE, KIND, type RequesterAccountState, type RequesterKind } from "../models/caseEnums";
 import { formatWhen } from "../models/time";
 import { StatusBadge } from "./CaseBadges";
 
-type RequesterPanelProps = { kind: RequesterKind; requesterId: string; name: string; caseId: string };
+type RequesterPanelProps = {
+  /** "Requester" when they opened the case, "About" when staff or the system did. */
+  role: string;
+  accountState: RequesterAccountState | null;
+  kind: RequesterKind;
+  requesterId: string;
+  name: string;
+  caseId: string;
+};
 
-/** Who wrote: the account as Renters or Hosts have it now, and their other cases. */
-export function RequesterPanel({ kind, requesterId, name, caseId }: RequesterPanelProps) {
+/** The account the case concerns, as Renters or Hosts have it now, and its other cases. */
+export function RequesterPanel({ role, accountState, kind, requesterId, name, caseId }: RequesterPanelProps) {
   const view = useRequesterPanel(kind, requesterId);
   const others = view.cases.filter((other) => other.id !== caseId);
   return (
     <Card>
       <CardHeader>
+        <span className="text-caption font-medium text-muted-foreground">{role}</span>
         <CardTitle className="flex items-center justify-between gap-2">
           <span className="truncate">{name}</span>
           <Badge variant="neutral-soft">{KIND[kind]}</Badge>
         </CardTitle>
+        {accountState && (
+          <Badge variant="destructive-soft" className="w-fit">
+            {ACCOUNT_STATE[accountState]}
+          </Badge>
+        )}
       </CardHeader>
       <CardContent className="flex flex-col gap-3 text-body-sm">
         {view.loading ? (
