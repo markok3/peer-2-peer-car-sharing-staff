@@ -1,0 +1,461 @@
+/*
+ * Midnight Pink: theme for the peer-to-peer car sharing frontend.
+ * Next.js + Tailwind CSS v4 + shadcn/ui. Global stylesheet, imported once by app/layout.tsx.
+ *
+ * Variable names follow shadcn/ui, so every shadcn component picks the theme up as-is.
+ * Extra roles (brand, highlight, success, warning, info, soft badge fills, map markers)
+ * are added in the same style. Light theme in :root, dark theme in .dark (next-themes,
+ * attribute="class"). Colours are OKLCH like shadcn's own themes; the hex is in the comment.
+ * Docs: design-system/README.md (this file is the source of truth; tokens.json mirrors it in hex)
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.984 0.003 247.9); /* #f8fafc */
+  --foreground: oklch(0.208 0.040 265.8); /* #0f172a */
+  --card: oklch(1.000 0 0); /* #ffffff */
+  --card-foreground: oklch(0.208 0.040 265.8); /* #0f172a */
+  --popover: oklch(1.000 0 0); /* #ffffff */
+  --popover-foreground: oklch(0.208 0.040 265.8); /* #0f172a */
+  --primary: oklch(0.540 0.190 345.1); /* #b52f87 */
+  --primary-foreground: oklch(1.000 0 0); /* #ffffff */
+  --secondary: oklch(0.257 0.086 281.3); /* #1e1b4b */
+  --secondary-foreground: oklch(1.000 0 0); /* #ffffff */
+  --muted: oklch(0.968 0.007 247.9); /* #f1f5f9 */
+  --muted-foreground: oklch(0.446 0.037 257.3); /* #475569 */
+  --accent: oklch(0.969 0.014 277.1); /* #f2f4fe */
+  --accent-foreground: oklch(0.257 0.086 281.3); /* #1e1b4b */
+  --destructive: oklch(0.577 0.215 27.3); /* #dc2626 */
+  --destructive-foreground: oklch(1.000 0 0); /* #ffffff */
+  --border: oklch(0.929 0.013 255.5); /* #e2e8f0 */
+  --input: oklch(0.633 0.037 259.4); /* #7d8ba1 */
+  --ring: oklch(0.540 0.190 345.1); /* #b52f87 */
+  --brand: oklch(0.626 0.204 344.8); /* #d746a4 */
+  --brand-foreground: oklch(1.000 0 0); /* #ffffff */
+  --highlight: oklch(0.685 0.148 237.3); /* #0ea5e9 */
+  --highlight-foreground: oklch(0.208 0.040 265.8); /* #0f172a */
+  --highlight-text: oklch(0.500 0.119 242.7); /* #0369a1 */
+  --success: oklch(0.508 0.105 165.6); /* #047857 */
+  --success-foreground: oklch(1.000 0 0); /* #ffffff */
+  --success-soft: oklch(0.979 0.021 166.1); /* #ecfdf5 */
+  --success-soft-foreground: oklch(0.508 0.105 165.6); /* #047857 */
+  --warning: oklch(0.769 0.165 70.1); /* #f59e0b */
+  --warning-foreground: oklch(0.208 0.040 265.8); /* #0f172a */
+  --warning-soft: oklch(0.987 0.021 95.3); /* #fffbeb */
+  --warning-soft-foreground: oklch(0.555 0.146 49.0); /* #b45309 */
+  --info: oklch(0.500 0.119 242.7); /* #0369a1 */
+  --info-foreground: oklch(1.000 0 0); /* #ffffff */
+  --info-soft: oklch(0.977 0.012 236.6); /* #f0f9ff */
+  --info-soft-foreground: oklch(0.500 0.119 242.7); /* #0369a1 */
+  --destructive-soft: oklch(0.971 0.013 17.4); /* #fef2f2 */
+  --destructive-soft-foreground: oklch(0.505 0.190 27.5); /* #b91c1c */
+  --primary-soft: oklch(0.972 0.015 345.5); /* #fef2f8 */
+  --primary-soft-foreground: oklch(0.470 0.165 345.4); /* #96266f */
+  --neutral-soft: oklch(0.968 0.007 247.9); /* #f1f5f9 */
+  --neutral-soft-foreground: oklch(0.446 0.037 257.3); /* #475569 */
+  --marker-available: oklch(0.540 0.190 345.1); /* #b52f87 */
+  --marker-booked: oklch(0.554 0.041 257.4); /* #64748b */
+  --marker-selected: oklch(0.257 0.086 281.3); /* #1e1b4b */
+  --marker-user: oklch(0.588 0.139 242.0); /* #0284c7 */
+  --chart-1: oklch(0.626 0.204 344.8); /* #d746a4 */
+  --chart-2: oklch(0.685 0.148 237.3); /* #0ea5e9 */
+  --chart-3: oklch(0.470 0.160 278.7); /* #4b4ab1 */
+  --chart-4: oklch(0.769 0.165 70.1); /* #f59e0b */
+  --chart-5: oklch(0.596 0.127 163.2); /* #059669 */
+  --sidebar: oklch(0.257 0.086 281.3); /* #1e1b4b */
+  --sidebar-foreground: oklch(0.929 0.013 255.5); /* #e2e8f0 */
+  --sidebar-primary: oklch(0.727 0.170 345.0); /* #ef76bf */
+  --sidebar-primary-foreground: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --sidebar-accent: oklch(0.326 0.115 278.6); /* #2a296d */
+  --sidebar-accent-foreground: oklch(1.000 0 0); /* #ffffff */
+  --sidebar-border: oklch(0.326 0.115 278.6); /* #2a296d */
+  --sidebar-ring: oklch(0.826 0.120 345.0); /* #fea6d8 */
+
+  --elevation-xs: 0 1px 2px 0 rgb(30 27 75 / 0.06);
+  --elevation-sm: 0 1px 3px 0 rgb(30 27 75 / 0.10), 0 1px 2px -1px rgb(30 27 75 / 0.08);
+  --elevation-md: 0 4px 8px -2px rgb(30 27 75 / 0.10), 0 2px 4px -2px rgb(30 27 75 / 0.06);
+  --elevation-lg: 0 12px 24px -6px rgb(30 27 75 / 0.14), 0 4px 8px -4px rgb(30 27 75 / 0.08);
+  --elevation-xl: 0 24px 48px -12px rgb(30 27 75 / 0.22);
+}
+
+.dark {
+  --background: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --foreground: oklch(0.984 0.003 247.9); /* #f8fafc */
+  --card: oklch(0.235 0.059 279.5); /* #191a39 */
+  --card-foreground: oklch(0.984 0.003 247.9); /* #f8fafc */
+  --popover: oklch(0.276 0.059 279.1); /* #222444 */
+  --popover-foreground: oklch(0.984 0.003 247.9); /* #f8fafc */
+  --primary: oklch(0.727 0.170 345.0); /* #ef76bf */
+  --primary-foreground: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --secondary: oklch(0.396 0.140 278.9); /* #3a388f */
+  --secondary-foreground: oklch(1.000 0 0); /* #ffffff */
+  --muted: oklch(0.276 0.059 279.1); /* #222444 */
+  --muted-foreground: oklch(0.711 0.035 256.8); /* #94a3b8 */
+  --accent: oklch(0.309 0.069 280.4); /* #2a2b52 */
+  --accent-foreground: oklch(0.984 0.003 247.9); /* #f8fafc */
+  --destructive: oklch(0.711 0.166 22.2); /* #f87171 */
+  --destructive-foreground: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --border: oklch(0.349 0.056 279.0); /* #343757 */
+  --input: oklch(0.552 0.055 279.4); /* #6b6f92 */
+  --ring: oklch(0.826 0.120 345.0); /* #fea6d8 */
+  --brand: oklch(0.727 0.170 345.0); /* #ef76bf */
+  --brand-foreground: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --highlight: oklch(0.754 0.139 232.7); /* #38bdf8 */
+  --highlight-foreground: oklch(0.208 0.040 265.8); /* #0f172a */
+  --highlight-text: oklch(0.828 0.101 230.3); /* #7dd3fc */
+  --success: oklch(0.773 0.153 163.2); /* #34d399 */
+  --success-foreground: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --success-soft: oklch(0.262 0.049 172.6); /* #022c22 */
+  --success-soft-foreground: oklch(0.845 0.130 165.0); /* #6ee7b7 */
+  --warning: oklch(0.837 0.164 84.4); /* #fbbf24 */
+  --warning-foreground: oklch(0.208 0.040 265.8); /* #0f172a */
+  --warning-soft: oklch(0.279 0.074 45.6); /* #451a03 */
+  --warning-soft-foreground: oklch(0.879 0.153 91.6); /* #fcd34d */
+  --info: oklch(0.754 0.139 232.7); /* #38bdf8 */
+  --info-foreground: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --info-soft: oklch(0.293 0.063 243.2); /* #082f49 */
+  --info-soft-foreground: oklch(0.828 0.101 230.3); /* #7dd3fc */
+  --destructive-soft: oklch(0.258 0.089 26.0); /* #450a0a */
+  --destructive-soft-foreground: oklch(0.808 0.103 19.6); /* #fca5a5 */
+  --primary-soft: oklch(0.261 0.074 338.7); /* #3a1330 */
+  --primary-soft-foreground: oklch(0.826 0.120 345.0); /* #fea6d8 */
+  --neutral-soft: oklch(0.293 0.055 278.1); /* #262947 */
+  --neutral-soft-foreground: oklch(0.869 0.020 252.9); /* #cbd5e1 */
+  --marker-available: oklch(0.727 0.170 345.0); /* #ef76bf */
+  --marker-booked: oklch(0.711 0.035 256.8); /* #94a3b8 */
+  --marker-selected: oklch(0.984 0.003 247.9); /* #f8fafc */
+  --marker-user: oklch(0.754 0.139 232.7); /* #38bdf8 */
+  --chart-1: oklch(0.727 0.170 345.0); /* #ef76bf */
+  --chart-2: oklch(0.754 0.139 232.7); /* #38bdf8 */
+  --chart-3: oklch(0.774 0.100 279.4); /* #a8aff5 */
+  --chart-4: oklch(0.837 0.164 84.4); /* #fbbf24 */
+  --chart-5: oklch(0.773 0.153 163.2); /* #34d399 */
+  --sidebar: oklch(0.158 0.051 278.8); /* #090922 */
+  --sidebar-foreground: oklch(0.869 0.020 252.9); /* #cbd5e1 */
+  --sidebar-primary: oklch(0.727 0.170 345.0); /* #ef76bf */
+  --sidebar-primary-foreground: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --sidebar-accent: oklch(0.253 0.061 279.8); /* #1d1e3f */
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.9); /* #f8fafc */
+  --sidebar-border: oklch(0.276 0.059 279.1); /* #222444 */
+  --sidebar-ring: oklch(0.826 0.120 345.0); /* #fea6d8 */
+
+  --elevation-xs: 0 1px 2px 0 rgb(0 0 0 / 0.40);
+  --elevation-sm: 0 1px 3px 0 rgb(0 0 0 / 0.45), 0 1px 2px -1px rgb(0 0 0 / 0.40);
+  --elevation-md: 0 4px 8px -2px rgb(0 0 0 / 0.50), 0 2px 4px -2px rgb(0 0 0 / 0.40);
+  --elevation-lg: 0 12px 24px -6px rgb(0 0 0 / 0.55), 0 4px 8px -4px rgb(0 0 0 / 0.45);
+  --elevation-xl: 0 24px 48px -12px rgb(0 0 0 / 0.65);
+}
+
+/*
+ * Host mode. The app has two sides with separate logins, renter and host. Renter mode is Midnight Pink
+ * as is; host mode swaps the pink for the theme's sky blue (#0ea5e9 family), so the person always sees which side
+ * they are logging in to. Set by class="mode-host" on the host portal's layout
+ * (app/host/(portal)/layout.tsx) and on <html> of the Keycloak login theme (keycloak-theme/, a copy of these tokens).
+ */
+.mode-host {
+  --primary: oklch(0.500 0.119 242.7); /* #0369a1 */
+  --primary-foreground: oklch(1.000 0 0); /* #ffffff */
+  --ring: oklch(0.588 0.139 242.0); /* #0284c7 */
+  --brand: oklch(0.685 0.148 237.3); /* #0ea5e9 */
+  --brand-foreground: oklch(0.208 0.040 265.8); /* #0f172a */
+  --primary-soft: oklch(0.977 0.012 236.6); /* #f0f9ff */
+  --primary-soft-foreground: oklch(0.500 0.119 242.7); /* #0369a1 */
+}
+
+.dark .mode-host,
+.dark.mode-host {
+  --primary: oklch(0.746 0.160 232.7); /* #38bdf8 */
+  --primary-foreground: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --ring: oklch(0.746 0.160 232.7); /* #38bdf8 */
+  --primary-soft: oklch(0.293 0.066 243.2); /* #0c4a6e */
+  --primary-soft-foreground: oklch(0.901 0.058 230.9); /* #bae6fd */
+}
+
+@theme inline {
+  /* Font: Onest only. next/font sets --font-onest on <html>. Mono uses the system font (no web font). */
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Semantic colours -> utilities: bg-primary, text-muted-foreground, border-input, bg-success-soft ... */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-text: var(--highlight-text);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-foreground: var(--info-soft-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-soft-foreground: var(--destructive-soft-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-neutral-soft-foreground: var(--neutral-soft-foreground);
+  --color-marker-available: var(--marker-available);
+  --color-marker-booked: var(--marker-booked);
+  --color-marker-selected: var(--marker-selected);
+  --color-marker-user: var(--marker-user);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius: shadcn scale derived from --radius (12px) */
+  --radius-sm: calc(var(--radius) - 4px); /* 8px  inputs, small buttons */
+  --radius-md: calc(var(--radius) - 2px); /* 10px buttons, badges */
+  --radius-lg: var(--radius);             /* 12px cards, popovers */
+  --radius-xl: calc(var(--radius) + 4px); /* 16px dialogs, sheets */
+  --radius-2xl: calc(var(--radius) + 12px); /* 24px hero images */
+
+  /* Elevation (navy-tinted in light, deeper in dark) */
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+  --shadow-xl: var(--elevation-xl);
+}
+
+@theme {
+  /* Brand palettes: bg-pink-600, text-midnight-900, border-sky-200 ... (sky and slate equal Tailwind's own) */
+  --color-pink-50: oklch(0.972 0.015 345.5); /* #fef2f8 */
+  --color-pink-100: oklch(0.945 0.035 343.2); /* #ffe4f3 */
+  --color-pink-200: oklch(0.896 0.069 344.0); /* #ffcbe8 */
+  --color-pink-300: oklch(0.826 0.120 345.0); /* #fea6d8 */
+  --color-pink-400: oklch(0.727 0.170 345.0); /* #ef76bf */
+  --color-pink-500: oklch(0.626 0.204 344.8); /* #d746a4 */
+  --color-pink-600: oklch(0.540 0.190 345.1); /* #b52f87 */
+  --color-pink-700: oklch(0.470 0.165 345.4); /* #96266f */
+  --color-pink-800: oklch(0.405 0.135 345.3); /* #782159 */
+  --color-pink-900: oklch(0.350 0.111 345.4); /* #601c47 */
+  --color-pink-950: oklch(0.262 0.081 345.3); /* #3e102d */
+  --color-midnight-50: oklch(0.969 0.014 277.1); /* #f2f4fe */
+  --color-midnight-100: oklch(0.929 0.030 279.6); /* #e3e6fc */
+  --color-midnight-200: oklch(0.864 0.060 278.8); /* #c9cffa */
+  --color-midnight-300: oklch(0.774 0.100 279.4); /* #a8aff5 */
+  --color-midnight-400: oklch(0.666 0.140 278.7); /* #8289e8 */
+  --color-midnight-500: oklch(0.559 0.160 279.1); /* #6365cf */
+  --color-midnight-600: oklch(0.470 0.160 278.7); /* #4b4ab1 */
+  --color-midnight-700: oklch(0.396 0.140 278.9); /* #3a388f */
+  --color-midnight-800: oklch(0.326 0.115 278.6); /* #2a296d */
+  --color-midnight-900: oklch(0.257 0.086 281.3); /* #1e1b4b */
+  --color-midnight-950: oklch(0.185 0.059 278.9); /* #0e0e2c */
+  --color-sky-50: oklch(0.977 0.012 236.6); /* #f0f9ff */
+  --color-sky-100: oklch(0.951 0.025 236.8); /* #e0f2fe */
+  --color-sky-200: oklch(0.901 0.055 230.9); /* #bae6fd */
+  --color-sky-300: oklch(0.828 0.101 230.3); /* #7dd3fc */
+  --color-sky-400: oklch(0.754 0.139 232.7); /* #38bdf8 */
+  --color-sky-500: oklch(0.685 0.148 237.3); /* #0ea5e9 */
+  --color-sky-600: oklch(0.588 0.139 242.0); /* #0284c7 */
+  --color-sky-700: oklch(0.500 0.119 242.7); /* #0369a1 */
+  --color-sky-800: oklch(0.443 0.100 240.8); /* #075985 */
+  --color-sky-900: oklch(0.391 0.085 240.9); /* #0c4a6e */
+  --color-sky-950: oklch(0.293 0.063 243.2); /* #082f49 */
+  --color-slate-50: oklch(0.984 0.003 247.9); /* #f8fafc */
+  --color-slate-100: oklch(0.968 0.007 247.9); /* #f1f5f9 */
+  --color-slate-200: oklch(0.929 0.013 255.5); /* #e2e8f0 */
+  --color-slate-300: oklch(0.869 0.020 252.9); /* #cbd5e1 */
+  --color-slate-400: oklch(0.711 0.035 256.8); /* #94a3b8 */
+  --color-slate-500: oklch(0.554 0.041 257.4); /* #64748b */
+  --color-slate-600: oklch(0.446 0.037 257.3); /* #475569 */
+  --color-slate-700: oklch(0.372 0.039 257.3); /* #334155 */
+  --color-slate-800: oklch(0.279 0.037 260.0); /* #1e293b */
+  --color-slate-900: oklch(0.208 0.040 265.8); /* #0f172a */
+  --color-slate-950: oklch(0.129 0.041 264.7); /* #020617 */
+
+  /* Type scale: text-display, text-h1 ... text-caption (size + line height + weight + tracking) */
+  --text-display: 3rem;
+  --text-display--line-height: 3.5rem;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 2.75rem;
+  --text-h1--font-weight: 700;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: 1.875rem;
+  --text-h2--line-height: 2.375rem;
+  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 2rem;
+  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.75rem;
+  --text-h4--font-weight: 600;
+  --text-h4--letter-spacing: 0em;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-lg--font-weight: 400;
+  --text-body-lg--letter-spacing: 0em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: 0em;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm--letter-spacing: 0em;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: 0em;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--font-weight: 500;
+  --text-caption--letter-spacing: 0.01em;
+  --text-price: 1.25rem;
+  --text-price--line-height: 1.75rem;
+  --text-price--font-weight: 700;
+  --text-price--letter-spacing: 0em;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* Car loaders (components/ui/spinner.tsx): the small Spinner orbits, the large PageSpinner drives in and away. */
+  --animate-car-orbit: car-orbit 1s linear infinite;
+  --animate-car-drive: car-drive 2.8s infinite;
+  --animate-car-bob: car-bob 0.35s ease-in-out infinite alternate;
+  --animate-car-wheel: car-wheel 0.4s linear infinite;
+  --animate-car-road: car-road 0.4s linear infinite;
+  --animate-car-speed-lines: car-speed-lines 2.8s ease-out infinite;
+  --animate-car-puff: car-puff 0.7s ease-out infinite;
+
+  @keyframes car-orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  /* Rolls in from the left, cruises, then accelerates away to the right. */
+  @keyframes car-drive {
+    0% {
+      transform: translateX(-210px);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+    24% {
+      transform: translateX(0);
+    }
+    58% {
+      transform: translateX(0);
+      animation-timing-function: ease-in-out;
+    }
+    66% {
+      transform: translateX(-8px) rotate(-1.5deg);
+      animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6);
+    }
+    100% {
+      transform: translateX(240px) rotate(-1deg);
+    }
+  }
+  @keyframes car-bob {
+    to {
+      transform: translateY(-1.5px);
+    }
+  }
+  @keyframes car-wheel {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes car-road {
+    to {
+      stroke-dashoffset: 28;
+    }
+  }
+  /* Speed lines behind the car while it rolls in and while it drives away, not while it cruises. */
+  @keyframes car-speed-lines {
+    0% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    20%,
+    62% {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+    72% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(-16px);
+    }
+  }
+  @keyframes car-puff {
+    from {
+      opacity: 0.7;
+      transform: translateX(0) scale(0.4);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(-14px) scale(1.5);
+    }
+  }
+  --container-page: 77.5rem; /* 1240px: max-w-page */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* Prices, dates and counters line up in lists and tables */
+  .tabular,
+  [data-price] {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

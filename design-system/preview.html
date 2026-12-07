@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Pink design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a product theme sheet, calm and exact.
+   IDEA: the theme applied to the real car sharing screens, side by side in light and dark.
+   PICTURE: a search results screen (cards + map) rendered in both themes.
+   COLOUR and TYPE: the system's own: pink primary, navy, sky, Onest.
+   LAYOUT: title, the two-theme picture, then palette, roles, type, radius, shadows. */
+:root, .light {
+  --radius: 0.75rem;
+
+  --background: oklch(0.984 0.003 247.9);
+  --foreground: oklch(0.208 0.040 265.8);
+  --card: oklch(1.000 0 0);
+  --card-foreground: oklch(0.208 0.040 265.8);
+  --popover: oklch(1.000 0 0);
+  --popover-foreground: oklch(0.208 0.040 265.8);
+  --primary: oklch(0.540 0.190 345.1);
+  --primary-foreground: oklch(1.000 0 0);
+  --secondary: oklch(0.257 0.086 281.3);
+  --secondary-foreground: oklch(1.000 0 0);
+  --muted: oklch(0.968 0.007 247.9);
+  --muted-foreground: oklch(0.446 0.037 257.3);
+  --accent: oklch(0.969 0.014 277.1);
+  --accent-foreground: oklch(0.257 0.086 281.3);
+  --destructive: oklch(0.577 0.215 27.3);
+  --destructive-foreground: oklch(1.000 0 0);
+  --border: oklch(0.929 0.013 255.5);
+  --input: oklch(0.633 0.037 259.4);
+  --ring: oklch(0.540 0.190 345.1);
+  --brand: oklch(0.626 0.204 344.8);
+  --brand-foreground: oklch(1.000 0 0);
+  --highlight: oklch(0.685 0.148 237.3);
+  --highlight-foreground: oklch(0.208 0.040 265.8);
+  --highlight-text: oklch(0.500 0.119 242.7);
+  --success: oklch(0.508 0.105 165.6);
+  --success-foreground: oklch(1.000 0 0);
+  --success-soft: oklch(0.979 0.021 166.1);
+  --success-soft-foreground: oklch(0.508 0.105 165.6);
+  --warning: oklch(0.769 0.165 70.1);
+  --warning-foreground: oklch(0.208 0.040 265.8);
+  --warning-soft: oklch(0.987 0.021 95.3);
+  --warning-soft-foreground: oklch(0.555 0.146 49.0);
+  --info: oklch(0.500 0.119 242.7);
+  --info-foreground: oklch(1.000 0 0);
+  --info-soft: oklch(0.977 0.012 236.6);
+  --info-soft-foreground: oklch(0.500 0.119 242.7);
+  --destructive-soft: oklch(0.971 0.013 17.4);
+  --destructive-soft-foreground: oklch(0.505 0.190 27.5);
+  --primary-soft: oklch(0.972 0.015 345.5);
+  --primary-soft-foreground: oklch(0.470 0.165 345.4);
+  --neutral-soft: oklch(0.968 0.007 247.9);
+  --neutral-soft-foreground: oklch(0.446 0.037 257.3);
+  --marker-available: oklch(0.540 0.190 345.1);
+  --marker-booked: oklch(0.554 0.041 257.4);
+  --marker-selected: oklch(0.257 0.086 281.3);
+  --marker-user: oklch(0.588 0.139 242.0);
+  --chart-1: oklch(0.626 0.204 344.8);
+  --chart-2: oklch(0.685 0.148 237.3);
+  --chart-3: oklch(0.470 0.160 278.7);
+  --chart-4: oklch(0.769 0.165 70.1);
+  --chart-5: oklch(0.596 0.127 163.2);
+  --sidebar: oklch(0.257 0.086 281.3);
+  --sidebar-foreground: oklch(0.929 0.013 255.5);
+  --sidebar-primary: oklch(0.727 0.170 345.0);
+  --sidebar-primary-foreground: oklch(0.185 0.059 278.9);
+  --sidebar-accent: oklch(0.326 0.115 278.6);
+  --sidebar-accent-foreground: oklch(1.000 0 0);
+  --sidebar-border: oklch(0.326 0.115 278.6);
+  --sidebar-ring: oklch(0.826 0.120 345.0);
+
+  --elevation-xs: 0 1px 2px 0 rgb(30 27 75 / 0.06);
+  --elevation-sm: 0 1px 3px 0 rgb(30 27 75 / 0.10), 0 1px 2px -1px rgb(30 27 75 / 0.08);
+  --elevation-md: 0 4px 8px -2px rgb(30 27 75 / 0.10), 0 2px 4px -2px rgb(30 27 75 / 0.06);
+  --elevation-lg: 0 12px 24px -6px rgb(30 27 75 / 0.14), 0 4px 8px -4px rgb(30 27 75 / 0.08);
+  --elevation-xl: 0 24px 48px -12px rgb(30 27 75 / 0.22);
+}
+.dark {
+  --background: oklch(0.185 0.059 278.9);
+  --foreground: oklch(0.984 0.003 247.9);
+  --card: oklch(0.235 0.059 279.5);
+  --card-foreground: oklch(0.984 0.003 247.9);
+  --popover: oklch(0.276 0.059 279.1);
+  --popover-foreground: oklch(0.984 0.003 247.9);
+  --primary: oklch(0.727 0.170 345.0);
+  --primary-foreground: oklch(0.185 0.059 278.9);
+  --secondary: oklch(0.396 0.140 278.9);
+  --secondary-foreground: oklch(1.000 0 0);
+  --muted: oklch(0.276 0.059 279.1);
+  --muted-foreground: oklch(0.711 0.035 256.8);
+  --accent: oklch(0.309 0.069 280.4);
+  --accent-foreground: oklch(0.984 0.003 247.9);
+  --destructive: oklch(0.711 0.166 22.2);
+  --destructive-foreground: oklch(0.185 0.059 278.9);
+  --border: oklch(0.349 0.056 279.0);
+  --input: oklch(0.552 0.055 279.4);
+  --ring: oklch(0.826 0.120 345.0);
+  --brand: oklch(0.727 0.170 345.0);
+  --brand-foreground: oklch(0.185 0.059 278.9);
+  --highlight: oklch(0.754 0.139 232.7);
+  --highlight-foreground: oklch(0.208 0.040 265.8);
+  --highlight-text: oklch(0.828 0.101 230.3);
+  --success: oklch(0.773 0.153 163.2);
+  --success-foreground: oklch(0.185 0.059 278.9);
+  --success-soft: oklch(0.262 0.049 172.6);
+  --success-soft-foreground: oklch(0.845 0.130 165.0);
+  --warning: oklch(0.837 0.164 84.4);
+  --warning-foreground: oklch(0.208 0.040 265.8);
+  --warning-soft: oklch(0.279 0.074 45.6);
+  --warning-soft-foreground: oklch(0.879 0.153 91.6);
+  --info: oklch(0.754 0.139 232.7);
+  --info-foreground: oklch(0.185 0.059 278.9);
+  --info-soft: oklch(0.293 0.063 243.2);
+  --info-soft-foreground: oklch(0.828 0.101 230.3);
+  --destructive-soft: oklch(0.258 0.089 26.0);
+  --destructive-soft-foreground: oklch(0.808 0.103 19.6);
+  --primary-soft: oklch(0.261 0.074 338.7);
+  --primary-soft-foreground: oklch(0.826 0.120 345.0);
+  --neutral-soft: oklch(0.293 0.055 278.1);
+  --neutral-soft-foreground: oklch(0.869 0.020 252.9);
+  --marker-available: oklch(0.727 0.170 345.0);
+  --marker-booked: oklch(0.711 0.035 256.8);
+  --marker-selected: oklch(0.984 0.003 247.9);
+  --marker-user: oklch(0.754 0.139 232.7);
+  --chart-1: oklch(0.727 0.170 345.0);
+  --chart-2: oklch(0.754 0.139 232.7);
+  --chart-3: oklch(0.774 0.100 279.4);
+  --chart-4: oklch(0.837 0.164 84.4);
+  --chart-5: oklch(0.773 0.153 163.2);
+  --sidebar: oklch(0.158 0.051 278.8);
+  --sidebar-foreground: oklch(0.869 0.020 252.9);
+  --sidebar-primary: oklch(0.727 0.170 345.0);
+  --sidebar-primary-foreground: oklch(0.185 0.059 278.9);
+  --sidebar-accent: oklch(0.253 0.061 279.8);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.9);
+  --sidebar-border: oklch(0.276 0.059 279.1);
+  --sidebar-ring: oklch(0.826 0.120 345.0);
+
+  --elevation-xs: 0 1px 2px 0 rgb(0 0 0 / 0.40);
+  --elevation-sm: 0 1px 3px 0 rgb(0 0 0 / 0.45), 0 1px 2px -1px rgb(0 0 0 / 0.40);
+  --elevation-md: 0 4px 8px -2px rgb(0 0 0 / 0.50), 0 2px 4px -2px rgb(0 0 0 / 0.40);
+  --elevation-lg: 0 12px 24px -6px rgb(0 0 0 / 0.55), 0 4px 8px -4px rgb(0 0 0 / 0.45);
+  --elevation-xl: 0 24px 48px -12px rgb(0 0 0 / 0.65);
+}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:30px;line-height:38px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+.lead{font-size:18px;line-height:28px;color:var(--muted-foreground);max-width:68ch;margin:0}
+.sub{color:var(--muted-foreground);margin:0 0 24px;max-width:70ch}
+.hero{background:var(--secondary);color:#fff}
+.hero .lead{color:#cbd5e1}
+.hero h1 span{color:#ef76bf}
+.mono{font-family:ui-monospace,monospace;font-size:13px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.app{background:var(--background);color:var(--foreground);border-radius:16px;border:1px solid var(--border);overflow:hidden;box-shadow:var(--elevation-xl)}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--card)}
+.logo{font-weight:700;letter-spacing:-.02em;color:var(--brand);font-size:18px}
+.search{flex:1;display:flex;gap:8px;align-items:center;border:1px solid var(--input);border-radius:9999px;padding:6px 6px 6px 14px;font-size:14px;color:var(--muted-foreground);background:var(--card)}
+.search b{color:var(--foreground);font-weight:500}
+.btn{font:500 14px/20px Onest,sans-serif;border-radius:10px;padding:8px 14px;border:1px solid transparent;cursor:pointer;min-height:36px;white-space:nowrap}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent);border-color:var(--ring)}
+.p{background:var(--primary);color:var(--primary-foreground)}.p:hover{filter:brightness(.92)}
+.s{background:var(--secondary);color:var(--secondary-foreground)}
+.o{background:var(--card);border-color:var(--border);color:var(--foreground)}.o:hover{background:var(--accent);color:var(--accent-foreground)}
+.g{background:transparent;color:var(--foreground)}.g:hover{background:var(--accent)}
+.d{background:var(--destructive);color:var(--destructive-foreground)}
+.pill{border-radius:9999px;padding:6px 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px}
+.chip{font-size:13px;font-weight:500;border:1px solid var(--border);border-radius:9999px;padding:5px 12px;background:var(--card)}
+.chip.on{background:var(--primary-soft);color:var(--primary-soft-foreground);border-color:transparent}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.search span.hide{display:none}}
+.cards{display:grid;gap:12px}
+.card{background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--elevation-sm)}
+.photo{height:92px;position:relative;background:linear-gradient(135deg,var(--muted),var(--accent))}
+.photo svg{position:absolute;inset:auto 0 6px 0;margin:auto;width:70%;height:60px}
+.photo .badge{position:absolute;top:8px;left:8px}
+.cb{padding:10px 12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.name{font-weight:600;font-size:15px}
+.meta{font-size:13px;color:var(--muted-foreground)}
+.price{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{font-weight:400;font-size:12px;color:var(--muted-foreground)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:500;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.bolt{color:var(--highlight)}
+.map{position:relative;border-radius:12px;border:1px solid var(--border);overflow:hidden;min-height:300px;background:var(--muted)}
+.map svg.roads{position:absolute;inset:0;width:100%;height:100%}
+.mk{position:absolute;transform:translate(-50%,-50%);font:700 12px/1 Onest,sans-serif;padding:6px 9px;border-radius:9999px;background:var(--card);color:var(--foreground);border:2px solid var(--marker-available);box-shadow:var(--elevation-md);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk.booked{border-color:var(--marker-booked);color:var(--muted-foreground);text-decoration:line-through}
+.mk.sel{background:var(--marker-selected);color:var(--background);border-color:var(--marker-selected);transform:translate(-50%,-50%) scale(1.12);z-index:2}
+.me{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--marker-user);border:3px solid #fff;box-shadow:0 0 0 8px color-mix(in oklab,var(--marker-user) 22%,transparent);transform:translate(-50%,-50%)}
+.statuses{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.lbl{font-size:12px;font-weight:600;color:var(--muted-foreground);padding:0 16px 6px}
+.cal{padding:0 16px 16px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;max-width:320px;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.calg div{padding:6px 0;border-radius:8px}
+.calg .h{color:var(--muted-foreground);font-weight:500;font-size:12px}
+.calg .in{background:var(--primary-soft);color:var(--primary-soft-foreground);border-radius:0}
+.calg .end{background:var(--primary);color:var(--primary-foreground)}
+.calg .x{color:var(--muted-foreground);text-decoration:line-through;opacity:.6}
+.tag{font-size:12px;font-weight:600;color:var(--muted-foreground);margin:0 0 8px}
+/* reference sections */
+.scales{display:grid;gap:10px}
+.scale{display:grid;grid-template-columns:90px repeat(11,minmax(0,1fr));gap:4px;align-items:stretch}
+.scale b{font-size:14px;font-weight:600;align-self:center}
+.sw{height:56px;border-radius:8px;position:relative;font-size:10px;padding:4px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.2}
+.sw.star{outline:2px solid var(--foreground);outline-offset:2px}
+@media(max-width:700px){.scale{grid-template-columns:repeat(6,minmax(0,1fr))}.scale b{grid-column:1/-1}.sw{height:44px}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;color:var(--muted-foreground);font-weight:600}
+.dot{display:inline-block;width:18px;height:18px;border-radius:6px;border:1px solid var(--border);vertical-align:-4px;margin-right:6px}
+.scroll{overflow-x:auto}
+.typo div{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--border)}
+.typo code{font-size:12px;color:var(--muted-foreground)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
+.box{height:88px;background:var(--card);border:1px solid var(--border);display:flex;align-items:flex-end;padding:10px;font-size:13px;font-weight:500}
+.foot{font-size:13px;color:var(--muted-foreground)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--muted-foreground);font-size:12px}.stack td:empty{display:none}.typo div{grid-template-columns:1fr}}
+</style></head><body>
+<section class="band hero"><div class="wrap">
+<h1>Midnight <span>Pink</span></h1>
+<p class="lead">The theme for the car sharing app: shadcn/ui variables and a Tailwind v4 theme in <span class="mono">design-system/globals.css</span>. Below, the same search screen in light and dark, then every colour role, the type scale, radius and elevation.</p>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="pair" id="pair"></div>
+<p class="foot" style="margin-top:12px">Sample cars, prices and places are illustrative.</p>
+</div></section>
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>Palettes</h2><p class="sub">Outlined swatches are the anchors: brand pink 500, button pink 600, navy 900, sky 500, page 50 and text 900. Status colours use Tailwind's green, amber and red.</p>
+<div class="scales" id="scales"></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Colour roles</h2><p class="sub">Use these, not palette steps, in components. Each one is a utility: <span class="mono">bg-primary</span>, <span class="mono">text-muted-foreground</span>, <span class="mono">bg-success-soft</span>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Variable</th><th>Light</th><th>Dark</th><th>Use for</th></tr></thead><tbody id="roles"></tbody></table></div>
+</div></section>
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>Type</h2><p class="sub">Onest throughout, Latin and Cyrillic; system monospace for booking references and plates.</p>
+<div class="typo" id="typo"></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Radius and elevation</h2><p class="sub">Radius derives from <span class="mono">--radius: 12px</span>. Shadows are navy-tinted in light and deeper in dark.</p>
+<div class="grid3" id="radius"></div><div class="grid3" id="shadow" style="margin-top:24px"></div>
+</div></section>
+<script>
+{
+const SC={"pink": ["#fef2f8", "#ffe4f3", "#ffcbe8", "#fea6d8", "#ef76bf", "#d746a4", "#b52f87", "#96266f", "#782159", "#601c47", "#3e102d"], "midnight": ["#f2f4fe", "#e3e6fc", "#c9cffa", "#a8aff5", "#8289e8", "#6365cf", "#4b4ab1", "#3a388f", "#2a296d", "#1e1b4b", "#0e0e2c"], "sky": ["#f0f9ff", "#e0f2fe", "#bae6fd", "#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7", "#0369a1", "#075985", "#0c4a6e", "#082f49"], "slate": ["#f8fafc", "#f1f5f9", "#e2e8f0", "#cbd5e1", "#94a3b8", "#64748b", "#475569", "#334155", "#1e293b", "#0f172a", "#020617"]}, ROLES=[["background", "#f8fafc", "#0e0e2c", "Page background."], ["foreground", "#0f172a", "#f8fafc", "Body text and headings."], ["card", "#ffffff", "#191a39", "Cards: car listing cards, booking summary, panels."], ["card-foreground", "#0f172a", "#f8fafc", "Text on cards."], ["popover", "#ffffff", "#222444", "Popovers, dropdown menus, date picker, command palette."], ["popover-foreground", "#0f172a", "#f8fafc", "Text in popovers."], ["primary", "#b52f87", "#ef76bf", "Primary actions (Book now, Search, List your car), selected states, active tab. The accessible pink: #d746a4 fails behind white text."], ["primary-foreground", "#ffffff", "#0e0e2c", "Text and icons on primary."], ["secondary", "#1e1b4b", "#3a388f", "Navy fill: secondary buttons, header bar, owner-side emphasis."], ["secondary-foreground", "#ffffff", "#ffffff", "Text and icons on secondary."], ["muted", "#f1f5f9", "#222444", "Quiet backgrounds: tabs list, skeletons, table stripes, disabled fills."], ["muted-foreground", "#475569", "#94a3b8", "Secondary text: meta, helper text, placeholders, timestamps."], ["accent", "#f2f4fe", "#2a2b52", "shadcn's hover/highlight background for ghost buttons, menu items, calendar days. Not the brand sky accent (that is --highlight)."], ["accent-foreground", "#1e1b4b", "#f8fafc", "Text on accent."], ["destructive", "#dc2626", "#f87171", "Destructive actions (Cancel booking, Delete listing) and errors."], ["destructive-foreground", "#ffffff", "#0e0e2c", "Text on destructive."], ["border", "#e2e8f0", "#343757", "Default borders and dividers."], ["input", "#7d8ba1", "#6b6f92", "Form control borders. Meets 3:1 against background and card."], ["ring", "#b52f87", "#fea6d8", "Focus ring."], ["brand", "#d746a4", "#ef76bf", "The brand pink #d746a4: logo, illustrations, display text 24px+, decorative fills. Not behind small white text."], ["brand-foreground", "#ffffff", "#0e0e2c", "Large text (24px+ or 18.66px bold) and icons on brand. In light, white on brand is only 3.96:1."], ["highlight", "#0ea5e9", "#38bdf8", "The brand sky accent #0ea5e9: icons, instant-book bolt, progress, map user location ring. Never behind white text."], ["highlight-foreground", "#0f172a", "#0f172a", "Text and icons on highlight (always dark)."], ["highlight-text", "#0369a1", "#7dd3fc", "Sky-coloured text and links on background or card."], ["success", "#047857", "#34d399", "Solid success fills and icons."], ["success-foreground", "#ffffff", "#0e0e2c", "Text on success."], ["success-soft", "#ecfdf5", "#022c22", "Success badge and alert background."], ["success-soft-foreground", "#047857", "#6ee7b7", "Text on success-soft."], ["warning", "#f59e0b", "#fbbf24", "Solid warning fills and icons."], ["warning-foreground", "#0f172a", "#0f172a", "Text on warning (always dark)."], ["warning-soft", "#fffbeb", "#451a03", "Warning badge and alert background."], ["warning-soft-foreground", "#b45309", "#fcd34d", "Text on warning-soft."], ["info", "#0369a1", "#38bdf8", "Solid info fills and icons."], ["info-foreground", "#ffffff", "#0e0e2c", "Text on info."], ["info-soft", "#f0f9ff", "#082f49", "Info badge and alert background."], ["info-soft-foreground", "#0369a1", "#7dd3fc", "Text on info-soft."], ["destructive-soft", "#fef2f2", "#450a0a", "Error badge and alert background."], ["destructive-soft-foreground", "#b91c1c", "#fca5a5", "Text on destructive-soft."], ["primary-soft", "#fef2f8", "#3a1330", "Pink-tinted background: active trip badge, selected filter chip."], ["primary-soft-foreground", "#96266f", "#fea6d8", "Text on primary-soft."], ["neutral-soft", "#f1f5f9", "#262947", "Neutral badge background (cancelled, draft, expired)."], ["neutral-soft-foreground", "#475569", "#cbd5e1", "Text on neutral-soft."], ["marker-available", "#b52f87", "#ef76bf", "Map pin: car bookable for the searched dates."], ["marker-booked", "#64748b", "#94a3b8", "Map pin: car booked or unavailable for the searched dates."], ["marker-selected", "#1e1b4b", "#f8fafc", "Map pin: the hovered or open car."], ["marker-user", "#0284c7", "#38bdf8", "Map: the renter's own location dot."], ["chart-1", "#d746a4", "#ef76bf", "Charts: series 1 (earnings)."], ["chart-2", "#0ea5e9", "#38bdf8", "Charts: series 2."], ["chart-3", "#4b4ab1", "#a8aff5", "Charts: series 3."], ["chart-4", "#f59e0b", "#fbbf24", "Charts: series 4."], ["chart-5", "#059669", "#34d399", "Charts: series 5."], ["sidebar", "#1e1b4b", "#090922", "Owner dashboard sidebar: navy in both themes."], ["sidebar-foreground", "#e2e8f0", "#cbd5e1", "Sidebar text."], ["sidebar-primary", "#ef76bf", "#ef76bf", "Sidebar active item fill."], ["sidebar-primary-foreground", "#0e0e2c", "#0e0e2c", "Text on sidebar-primary."], ["sidebar-accent", "#2a296d", "#1d1e3f", "Sidebar hover fill."], ["sidebar-accent-foreground", "#ffffff", "#f8fafc", "Text on sidebar-accent."], ["sidebar-border", "#2a296d", "#222444", "Sidebar dividers."], ["sidebar-ring", "#fea6d8", "#fea6d8", "Focus ring inside the sidebar."]], ST=[50,100,200,300,400,500,600,700,800,900,950];
+const anchors={pink:[500,600],midnight:[900],sky:[500],slate:[50,900]};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+document.getElementById('scales').innerHTML=Object.entries(SC).map(([n,a])=>'<div class="scale"><b>'+n+'</b>'+a.map((h,i)=>'<div class="sw'+((anchors[n]||[]).includes(ST[i])?' star':'')+'" style="background:'+h+';color:'+(lum(h)>.3?'#0f172a':'#fff')+'"><span>'+ST[i]+'</span><span>'+h+'</span></div>').join('')+'</div>').join('');
+document.getElementById('roles').innerHTML=ROLES.map(r=>'<tr><td class="mono">--'+r[0]+'</td><td><span class="dot" style="background:'+r[1]+'"></span><span class="mono">'+r[1]+'</span></td><td><span class="dot" style="background:'+r[2]+'"></span><span class="mono">'+r[2]+'</span></td><td>'+r[3]+'</td></tr>').join('');
+const T=[["display",48,56,700,"Rent the car next door"],["h1",36,44,700,"Your trips"],["h2",30,38,600,"Popular near you"],["h3",24,32,600,"Confirm your booking"],["h4",20,28,600,"Škoda Octavia Combi 2022"],["body-lg",18,28,400,"Pick it up from Ana in Karpoš, two minutes from the bus stop."],["body",16,24,400,"Free cancellation up to 24 hours before the trip starts."],["body-sm",14,20,400,"Automatic · 5 seats · Diesel · 4.9 (38 trips)"],["label",14,20,500,"Pick-up date"],["caption",12,16,500,"Instant book"],["price",20,28,700,"€45 / day"]];
+document.getElementById('typo').innerHTML=T.map(t=>'<div><code>text-'+t[0]+'<br>'+t[1]+' / '+t[2]+' · '+t[3]+'</code><span style="font-size:'+t[1]+'px;line-height:'+t[2]+'px;font-weight:'+t[3]+';letter-spacing:'+(t[1]>=24?'-.015em':'0')+';font-variant-numeric:tabular-nums">'+t[4]+'</span></div>').join('')+'<div><code>font-mono<br>14 / 20 · 500</code><span class="mono" style="font-size:14px">BK-7F3K2Q · SK 1234 AB</span></div>';
+document.getElementById('radius').innerHTML=[["rounded-sm",8,"Inputs"],["rounded-md",10,"Buttons, badges"],["rounded-lg",12,"Cards, popovers"],["rounded-xl",16,"Dialogs, sheets"],["rounded-2xl",24,"Hero images"],["rounded-full",44,"Pills, markers"]].map(r=>'<div class="box" style="border-radius:'+r[1]+'px">'+r[0]+'<br>'+r[2]+'</div>').join('');
+document.getElementById('shadow').innerHTML=["xs","sm","md","lg","xl"].map(s=>'<div class="box" style="border-radius:12px;border-color:transparent;box-shadow:var(--elevation-'+s+')">shadow-'+s+'</div>').join('');
+const car=c=>'<svg viewBox="0 0 200 60" aria-hidden="true"><path d="M14 44c0-8 4-12 14-14l26-14c6-3 12-4 20-4h40c10 0 18 4 26 10l14 10c18 2 32 6 32 14v6H14z" fill="'+c+'"/><rect x="62" y="16" width="34" height="14" rx="3" fill="#fff" opacity=".55"/><rect x="102" y="16" width="34" height="14" rx="3" fill="#fff" opacity=".55"/><circle cx="52" cy="50" r="10" fill="#1e1b4b"/><circle cx="52" cy="50" r="4" fill="#cbd5e1"/><circle cx="152" cy="50" r="10" fill="#1e1b4b"/><circle cx="152" cy="50" r="4" fill="#cbd5e1"/></svg>';
+const cars=[["Škoda Octavia Combi","Karpoš · Automatic · 5 seats","€45",'<span class="badge" style="background:var(--highlight);color:var(--highlight-foreground)">⚡ Instant book</span>',"#d746a4"],["Toyota Yaris Hybrid","Centar · Automatic · 4.9 ★","€32",'',"#0ea5e9"]];
+const st=[["Pending","warning"],["Confirmed","info"],["Active","primary"],["Completed","success"],["Cancelled","neutral"],["Declined","destructive"]];
+const days=[["h","M"],["h","T"],["h","W"],["h","T"],["h","F"],["h","S"],["h","S"],["x","1"],["","2"],["","3"],["end","4"],["in","5"],["in","6"],["end","7"],["","8"],["x","9"],["x","10"],["","11"],["","12"],["","13"],["","14"]];
+const screen=(mode)=>'<div class="app '+mode+'"><div class="bar"><span class="logo">peer2peer</span><div class="search"><b>Skopje</b><span class="hide">· 4 to 7 Dec</span><span style="flex:1"></span><button class="btn p pill">Search</button></div></div>'+
+'<div class="chips"><span class="chip on">Instant book</span><span class="chip on">Automatic</span><span class="chip">Under €50</span><span class="chip">Electric</span></div>'+
+'<div class="split"><div class="cards">'+cars.map(c=>'<div class="card"><div class="photo">'+(c[3]?'<span class="badge" style="background:var(--highlight);color:var(--highlight-foreground)">⚡ Instant book</span>':'')+car(c[4])+'</div><div class="cb"><div class="row"><span class="name">'+c[0]+'</span><span class="price">'+c[2]+'<small> / day</small></span></div><div class="meta">'+c[1]+'</div></div></div>').join('')+'</div>'+
+'<div class="map"><svg class="roads" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C80 70 140 120 300 100 M40 0 C60 120 30 200 70 300 M0 210 C120 190 180 240 300 220 M200 0 C180 100 230 180 210 300" stroke="var(--border)" stroke-width="9" fill="none"/><path d="M0 150 C100 140 200 170 300 150" stroke="var(--card)" stroke-width="12" fill="none"/></svg>'+
+'<span class="mk sel" style="left:34%;top:30%">€45</span><span class="mk" style="left:70%;top:24%">€32</span><span class="mk booked" style="left:62%;top:62%">€38</span><span class="mk" style="left:24%;top:72%">€29</span><span class="me" style="left:48%;top:48%"></span></div></div>'+
+'<div class="lbl">Booking status</div><div class="statuses">'+st.map(s=>'<span class="badge" style="background:var(--'+s[1]+'-soft);color:var(--'+s[1]+'-soft-foreground)">'+s[0]+'</span>').join('')+'</div>'+
+'<div class="lbl">Buttons</div><div class="btns"><button class="btn p">Book now</button><button class="btn s">Message owner</button><button class="btn o">Details</button><button class="btn g">Share</button><button class="btn d">Cancel booking</button></div>'+
+'<div class="lbl">Dates</div><div class="cal"><div class="calg">'+days.map(d=>'<div class="'+d[0]+'">'+d[1]+'</div>').join('')+'</div></div></div>';
+document.getElementById('pair').innerHTML='<div><p class="tag">Light</p>'+screen('light')+'</div><div><p class="tag">Dark</p>'+screen('dark')+'</div>';
+}
+</script>
+</body></html>
