@@ -10,7 +10,14 @@ export const kindOfPath = (path: string): AccountKind | null =>
 
 export type AccountStatus = "ONBOARDING" | "ACTIVE" | "SUSPENDED" | "CLOSED" | "TERMINATED";
 export type RestrictionKind = "SUSPENSION" | "TERMINATION";
-export type RestrictionReason = "FRAUD" | "SAFETY" | "POLICY_BREACH" | "PAYMENT_ABUSE" | "FALSE_IDENTITY" | "OTHER";
+export type RestrictionReason =
+  | "FRAUD"
+  | "SAFETY"
+  | "POLICY_BREACH"
+  | "PAYMENT_ABUSE"
+  | "FALSE_IDENTITY"
+  | "UNPAID_CLAIM"
+  | "OTHER";
 
 type BadgeVariant = "destructive-soft" | "warning-soft" | "info-soft" | "neutral-soft" | "success-soft" | "primary-soft";
 
@@ -28,10 +35,15 @@ export const RESTRICTION_REASON: Record<RestrictionReason, string> = {
   POLICY_BREACH: "Breach of our rules",
   PAYMENT_ABUSE: "Misuse of payments",
   FALSE_IDENTITY: "False identity",
+  UNPAID_CLAIM: "Unpaid damage claim",
   OTHER: "Other",
 };
 
 export const RESTRICTION_REASONS = Object.keys(RESTRICTION_REASON) as RestrictionReason[];
+
+/** The reasons staff can pick for this kind of account: only renters owe damage claims (claims v3). */
+export const restrictionReasonsFor = (kind: AccountKind) =>
+  RESTRICTION_REASONS.filter((reason) => kind === "RENTER" || reason !== "UNPAID_CLAIM");
 
 /** A row of the account search (backend `RenterSummaryResponse` / `HostSummaryResponse`). */
 export type AccountSummary = {
