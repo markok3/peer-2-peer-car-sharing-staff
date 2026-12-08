@@ -43,6 +43,8 @@ src/
 │   ├── macros/                 # Saved replies
 │   ├── accounts/               # Search renters and hosts; accounts/[renters|hosts]/[id]?case= one account
 │   ├── audit-log/              # Staff audit log (supervisors)
+│   ├── cars/                   # Search every car; cars/[listingId]?case= one car
+│   ├── trips/                  # Search every trip; trips/[bookingId]?case= one trip
 │   ├── login/route.ts          # Starts the Keycloak login (staff realm)
 │   └── api/auth/[...nextauth]/ # Auth.js callbacks
 ├── auth.ts                     # NextAuth: one Keycloak provider (keycloak-staff), own cookie names
@@ -52,6 +54,8 @@ src/
 │   ├── cases/                  # queues, stats, case view, composer, controls, requester panel, open a case
 │   ├── accounts/               # account search, account page, suspend / terminate / reinstate dialogs
 │   ├── audit/                  # audit log page and the AuditTable an account page reuses
+│   ├── cars/                   # car search, car page, remove / restore dialogs, damage history, HostCars
+│   ├── trips/                  # trip search, trip page (payment, inspections), cancel / goodwill dialogs, TripList
 │   └── macros/                 # macro list, create / edit / retire, MacroPicker for the composer
 ├── components/{ui,layout,providers,avatar}
 ├── lib/{api,auth,forms}, config/, store/, hooks/usePolling.ts
@@ -106,6 +110,24 @@ restriction needs a reason and a statement of reasons (20–2000 characters) tha
 a 6-month appeal deadline. Opened from a case (`Open account` in the requester panel) the page carries `?case=`, and
 the actions send it as `X-Support-Case`, so the audit log ties them to the case. Appeals arrive as cases with topic
 `APPEAL`; the case page warns the agent who took the decision (`restrictedBy`), and the API refuses their replies.
+
+## Cars and trips (features `cars`, `trips`, support v6 slice 2)
+
+- **Cars:** `GET /v1/admin/listings?q=&hostId=&status=&page=` (make, model, city or id), `GET /{id}`,
+  `POST /{id}/removal` (reason and a statement of reasons, 20–2000 characters, emailed to the host with a link to ask
+  us to look again) and `/restoration` (optional note; a car that was on the market comes back paused). The car page
+  shows the removal, its trips (`TripList`), the cases about it (`RelatedCases`), its whole damage history
+  (`/v1/admin/car-damages`) and, for supervisors, its staff history.
+- **Trips:** `GET /v1/admin/bookings?bookingId=&renterId=&hostId=&listingId=&status=&page=` (latest pick-up first),
+  one trip in one round trip (`getTrip`: the booking, `/v1/admin/trip-payments?bookingId=`,
+  `/v1/admin/trip-inspections/{bookingId}`, agent names). Cancel a confirmed trip (`/cancellation`, staff-only reasons
+  included; everything back to the renter, both emailed) and give a goodwill refund
+  (`/v1/admin/trip-payments/{id}/goodwill-refunds`, up to what can still go back; `agentGoodwillLeft` says what an
+  agent may give before a supervisor must; the API answers 403 above it). Inspections are compared photo by photo
+  (`InspectionsCompare`).
+- **From a case:** the case page links its trip and car with `?case=`, so actions there go to the audit log with the
+  case. `OpenCaseDialog` takes a `preset` (account, topic, `listingId` or `bookingId`) for "Case with the renter /
+  host" on a trip and "Case with the host" on a car. An account page lists a host's cars and anyone's trips.
 
 ## Audit log (feature `audit`, supervisors)
 
