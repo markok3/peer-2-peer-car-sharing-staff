@@ -135,7 +135,43 @@ export type StaffTrip = {
   trip: Trip;
   answeredAt: string | null;
   payment: TripPayment | null;
+  /** Security deposit v1: null when the car asked for none. */
+  deposit: TripDeposit | null;
   inspections: Inspection[];
+};
+
+/** A trip's security deposit (Payments' `SecurityDepositResponse`, security deposit v1). */
+export type TripDeposit = {
+  status: string;
+  amount: Amount;
+  cardBrand: string | null;
+  cardLast4: string | null;
+  holdFrom: string;
+  heldAt: string | null;
+  holdExpiresAt: string | null;
+  renewalNeeded: boolean;
+  lastFailure: string | null;
+  releaseAt: string | null;
+  closedAt: string | null;
+  claimId: string | null;
+  captured: Amount;
+  applied: Amount;
+  refunded: Amount;
+  refundStatus: string | null;
+};
+
+type DepositBadge = { label: string; variant: "neutral-soft" | "success-soft" | "warning-soft" | "info-soft" };
+
+export const DEPOSIT_STATUS: Record<string, DepositBadge> = {
+  AWAITING_HOLD: { label: "Not held yet", variant: "neutral-soft" },
+  ACTION_REQUIRED: { label: "Waiting for the bank", variant: "warning-soft" },
+  HELD: { label: "On hold", variant: "info-soft" },
+  CAPTURING: { label: "Being taken", variant: "warning-soft" },
+  CHARGED: { label: "Taken for the claim", variant: "warning-soft" },
+  APPLIED: { label: "Paid the claim", variant: "success-soft" },
+  RELEASED: { label: "Released", variant: "success-soft" },
+  LAPSED: { label: "Hold ran out", variant: "neutral-soft" },
+  CANCELLED: { label: "Not needed", variant: "neutral-soft" },
 };
 
 export const PAYMENT_STATUS: Record<string, string> = {
