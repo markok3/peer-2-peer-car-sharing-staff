@@ -43,7 +43,8 @@ export type HostEarning = {
   releaseOn: string | null;
   releasedAt: string | null;
   underDispute: boolean;
-  kind: "TRIP" | "CLAIM";
+  /** `DEPOSIT`: what the renter's security deposit paid of a damage claim (security deposit v1). */
+  kind: "TRIP" | "CLAIM" | "DEPOSIT";
   claimId: string | null;
 };
 
