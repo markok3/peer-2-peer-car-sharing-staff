@@ -22,7 +22,9 @@ import type { EntryInput, OpenCaseInput } from "../schemas/staffSchemas";
 const casePath = (caseId: string) => `/v1/admin/support/cases/${encodeURIComponent(caseId)}`;
 
 /** A queue and the numbers strip, in one round trip. */
-export async function getQueue(queue: CaseQueue): Promise<ApiResult<{ cases: StaffCaseSummary[]; stats: SupportStats }>> {
+export async function getQueue(
+  queue: CaseQueue,
+): Promise<ApiResult<{ cases: StaffCaseSummary[]; stats: SupportStats }>> {
   const [cases, stats] = await Promise.all([
     callApi<StaffCaseSummary[]>(`/v1/admin/support/cases?queue=${queue}`),
     callApi<SupportStats>("/v1/admin/support/stats"),
@@ -62,9 +64,9 @@ export async function getRequester(
 ): Promise<ApiResult<{ account: RequesterAccount | null; cases: StaffCaseSummary[] }>> {
   const path = kind === "HOST" ? "/v1/admin/hosts/" : "/v1/admin/renters/";
   const [account, cases] = await Promise.all([
-    callApi<RequesterAccount & { driverLicense?: { verified?: boolean } | null; licenseCheck?: { status?: string } | null }>(
-      `${path}${encodeURIComponent(requesterId)}`,
-    ),
+    callApi<
+      RequesterAccount & { driverLicense?: { verified?: boolean } | null; licenseCheck?: { status?: string } | null }
+    >(`${path}${encodeURIComponent(requesterId)}`),
     callApi<StaffCaseSummary[]>(
       `/v1/admin/support/cases?requesterKind=${kind}&requesterId=${encodeURIComponent(requesterId)}`,
     ),
@@ -99,12 +101,15 @@ export async function getAgents() {
 export async function reply(caseId: string, input: EntryInput) {
   return callApi<StaffEntry>(`${casePath(caseId)}/replies`, {
     method: "POST",
-    body: { text: input.text.trim(), then: input.then },
+    body: { text: input.text.trim() || null, then: input.then, photoIds: input.photoIds },
   });
 }
 
-export async function addNote(caseId: string, text: string) {
-  return callApi<StaffEntry>(`${casePath(caseId)}/notes`, { method: "POST", body: { text: text.trim() } });
+export async function addNote(caseId: string, text: string, photoIds: string[]) {
+  return callApi<StaffEntry>(`${casePath(caseId)}/notes`, {
+    method: "POST",
+    body: { text: text.trim() || null, photoIds },
+  });
 }
 
 export async function assign(caseId: string, agentId: string | null) {

@@ -80,8 +80,22 @@ export type StaffEntry = {
   authorId: string | null;
   authorName: string | null;
   visibility: EntryVisibility;
-  text: string;
+  /** Null for photos only. */
+  text: string | null;
   writtenAt: string;
+  /** Photos the author attached (support photos): their own Media images. */
+  photos: EntryPhoto[];
+};
+
+/**
+ * A photo in a case's thread (backend `CasePhotoResponse`): PROCESSING until Support has Media's answer (the case is
+ * polled), READY with its URLs, or REJECTED (Media refused it, or it isn't the author's own image).
+ */
+export type EntryPhoto = {
+  imageId: string;
+  status: "PROCESSING" | "READY" | "REJECTED";
+  thumbnailUrl: string | null;
+  largeUrl: string | null;
 };
 
 export type StaffEntryPage = { entries: StaffEntry[]; hasMore: boolean; oldestSequence: number | null };
