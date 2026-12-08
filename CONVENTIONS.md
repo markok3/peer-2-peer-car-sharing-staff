@@ -170,6 +170,14 @@ earnings of trips and damage claims with fee, refunds and release day, payouts w
 page shows the host's earnings from the trip and its claim, the claim page the claim's earning once paid
 (`TripEarnings`). Staff change nothing here (goodwill refunds stay on the trip page); every read is in the audit log.
 
+## Security deposits (security deposit v1)
+
+The trip page shows the renter's security deposit below the payment (`DepositCard`, from
+`GET /v1/admin/trip-deposits/{bookingId}`, fetched with the trip; none when the car asked for none): status, amount,
+held until, release day, the claim it is kept for, what it paid and what went back. Read-only. A claim's details add
+"From the deposit" (`ClaimPayment.fromDeposit`) and "not paid yet" uses `due`; a host's earning of kind `DEPOSIT` shows
+as "Damage claim, from the deposit".
+
 ## Audit log (feature `audit`, supervisors)
 
 `GET /v1/admin/audit-log` (filters staff member, kind CHANGE / VIEW / SEARCH, target id, case id; 25 per page). The

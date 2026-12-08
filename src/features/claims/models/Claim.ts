@@ -59,8 +59,13 @@ export const ENTRY_LABEL: Record<string, string> = {
 export type ClaimPaymentStatus = "DUE" | "PAYING" | "ACTION_REQUIRED" | "PROCESSING" | "PAID";
 export type ClaimPayment = {
   status: ClaimPaymentStatus;
+  /** The whole claim the renter owes, deposit included. */
   amount: number;
   currency: string;
+  /** Security deposit v1: what the renter's deposit paid of it. */
+  fromDeposit: number;
+  /** What is left to pay by card. */
+  due: number;
   paidAt: string | null;
   /** Claims v3: when it becomes overdue (the renter can't book; the card is charged when they agreed at checkout). */
   payBy: string | null;
