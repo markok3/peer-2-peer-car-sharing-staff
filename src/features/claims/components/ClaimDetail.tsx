@@ -10,7 +10,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { OpenCaseDialog, RelatedCases } from "@/features/cases";
 import { TripEarnings } from "@/features/earnings";
 import { useClaim } from "../hooks/useClaims";
-import { decisionReasonLabel, formatDay, formatMoment, formatMoney, type DamageClaim } from "../models/Claim";
+import {
+  decisionReasonLabel,
+  formatDay,
+  formatMoment,
+  formatMoney,
+  type ClaimPayment,
+  type DamageClaim,
+} from "../models/Claim";
 import { ClaimItems } from "./ClaimItems";
 import { ClaimPaymentBadge } from "./ClaimPaymentBadge";
 import { ClaimStatusBadge } from "./ClaimStatusBadge";
@@ -183,6 +190,7 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
                       ? `${formatMoney(claim.payment.amount, claim.payment.currency)} paid ${formatMoment(claim.payment.paidAt)}`
                       : `${formatMoney(claim.payment.amount, claim.payment.currency)} not paid yet`}
                   </dd>
+                  <CollectionRows payment={claim.payment} />
                 </>
               )}
               <dt className="text-muted-foreground">Id</dt>
@@ -212,7 +220,7 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
             </h2>
             <RelatedCases about={{ claimId: claim.id }} />
           </section>
-          {claim.payment?.status === "PAID" && (
+          {(claim.payment?.status === "PAID" || claim.payment?.coveredAt) && (
             <section aria-labelledby="claim-earning" className="flex flex-col gap-3">
               <h2 id="claim-earning" className="text-h4">
                 Host&apos;s earning from this claim
@@ -237,19 +245,74 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
   );
 }
 
+/**
+ * Claims v3: how an unpaid claim is being collected: the day it was due, automatic charges of the card the renter
+ * booked with (when they agreed at checkout), the escalation to our team and the protection fund.
+ */
+function CollectionRows({ payment }: { payment: ClaimPayment }) {
+  if (payment.status === "PAID") {
+    return null;
+  }
+  const tries = `${payment.autoAttempts} ${payment.autoAttempts === 1 ? "try" : "tries"}`;
+  const automatic = payment.autoChargeAllowed
+    ? `Agreed at checkout; ${tries}, ${payment.nextAutomaticChargeAt ? `next ${formatMoment(payment.nextAutomaticChargeAt)}` : "no more tries"}`
+    : "Not agreed at checkout";
+  return (
+    <>
+      {payment.payBy && (
+        <>
+          <dt className="text-muted-foreground">{payment.overdue ? "Overdue since" : "Pay by"}</dt>
+          <dd>
+            {formatMoment(payment.payBy)}
+            {payment.overdue && <span className="text-muted-foreground"> (renter can&apos;t book)</span>}
+          </dd>
+        </>
+      )}
+      <dt className="text-muted-foreground">Automatic charge</dt>
+      <dd>{automatic}</dd>
+      {payment.lastFailure && (
+        <>
+          <dt className="text-muted-foreground">Last failure</dt>
+          <dd className="wrap-anywhere">{payment.lastFailure}</dd>
+        </>
+      )}
+      {payment.escalatedAt && (
+        <>
+          <dt className="text-muted-foreground">Escalated</dt>
+          <dd>{formatMoment(payment.escalatedAt)}</dd>
+        </>
+      )}
+      {payment.coveredAt && (
+        <>
+          <dt className="text-muted-foreground">Protection fund</dt>
+          <dd>Paid the host {formatMoment(payment.coveredAt)}</dd>
+        </>
+      )}
+    </>
+  );
+}
+
 /** Where the money stands: the renter pays by card in their Resolution centre, the host is credited once it's paid. */
 function settlement(claim: DamageClaim) {
   if (claim.payment?.status === "PAID") {
     return `The renter paid${claim.payment.paidAt ? ` on ${formatMoment(claim.payment.paidAt)}` : ""}; the host's share is in their balance.`;
   }
+  if (claim.payment?.coveredAt) {
+    return "The renter didn't pay, so our protection fund paid the host. The renter still owes it and can't book until they pay.";
+  }
+  if (claim.payment?.overdue) {
+    return "The renter's payment is overdue: they can't book until they pay. We charge the card they booked with if they agreed at checkout; after 14 days the case asks you to consider suspending them, after 30 days our protection fund pays the host.";
+  }
   return "The renter pays by card in their Resolution centre; the host is credited once it's paid.";
 }
 
 function StateAlert({ claim }: { claim: DamageClaim }) {
+  // Claims v3: an unpaid claim past its due day is a warning until the renter pays.
+  const overdue = claim.payment?.status !== "PAID" && claim.payment?.overdue === true;
   if (claim.decision) {
     const owed = formatMoney(claim.decision.approvedAmount, claim.currency);
     return (
-      <Alert variant={claim.decision.outcome === "DENIED" ? "warning" : "success"}>
+      <Alert variant={claim.decision.outcome === "DENIED" || overdue ? "warning" : "success"}>
         <AlertTitle>
           {claim.decision.outcome === "DENIED"
             ? "Denied: the renter owes nothing"
@@ -290,7 +353,7 @@ function StateAlert({ claim }: { claim: DamageClaim }) {
       );
     case "ACCEPTED":
       return (
-        <Alert variant="success">
+        <Alert variant={overdue ? "warning" : "success"}>
           <AlertDescription>
             The renter accepted the claim: they owe {formatMoney(claim.claimedAmount, claim.currency)}. {settlement(claim)}
           </AlertDescription>

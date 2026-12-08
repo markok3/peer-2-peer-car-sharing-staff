@@ -18,7 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useRestrictForm } from "../hooks/useAccountActionForm";
-import { RESTRICTION_REASON, RESTRICTION_REASONS, type AccountKind } from "../models/Account";
+import { RESTRICTION_REASON, restrictionReasonsFor, type AccountKind } from "../models/Account";
 
 type RestrictDialogProps = {
   kind: AccountKind;
@@ -72,7 +72,7 @@ export function RestrictDialog({ kind, accountId, caseId, name, action, trigger 
                       <SelectValue placeholder="Pick a reason" />
                     </SelectTrigger>
                     <SelectContent>
-                      {RESTRICTION_REASONS.map((reason) => (
+                      {restrictionReasonsFor(kind).map((reason) => (
                         <SelectItem key={reason} value={reason}>
                           {RESTRICTION_REASON[reason]}
                         </SelectItem>
