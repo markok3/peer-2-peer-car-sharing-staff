@@ -44,6 +44,8 @@ export type StaffCaseSummary = {
   replyDueAt: string | null;
   breached: boolean;
   satisfactionRating: number | null;
+  /** The damage claim this case follows (claims v2): opened by the system when the host filed it. */
+  claimId: string | null;
 };
 
 /** A whole case (backend `StaffCaseResponse`): `trip` is how Booking sees it now, `tripAsOpened` the copy. */

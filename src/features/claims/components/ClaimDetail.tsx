@@ -11,6 +11,7 @@ import { OpenCaseDialog, RelatedCases } from "@/features/cases";
 import { useClaim } from "../hooks/useClaims";
 import { decisionReasonLabel, formatDay, formatMoment, formatMoney, type DamageClaim } from "../models/Claim";
 import { ClaimItems } from "./ClaimItems";
+import { ClaimPaymentBadge } from "./ClaimPaymentBadge";
 import { ClaimStatusBadge } from "./ClaimStatusBadge";
 import { ClaimTimeline } from "./ClaimTimeline";
 import { DecideClaimDialog } from "./DecideClaimDialog";
@@ -77,7 +78,10 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
       {back}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-2">
-          <ClaimStatusBadge status={claim.status} />
+          <div className="flex flex-wrap gap-2">
+            <ClaimStatusBadge status={claim.status} />
+            <ClaimPaymentBadge payment={claim.payment} />
+          </div>
           <h1 className="text-h2 wrap-anywhere">Damage claim: {claim.carName ?? "car"}</h1>
           <p className="text-body-sm text-muted-foreground">
             {formatMoney(claim.claimedAmount, claim.currency)} claimed by {claim.hostName} from {claim.renterName}
@@ -170,6 +174,16 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
                   <dd>since {formatMoment(claim.inReviewSince)}</dd>
                 </>
               )}
+              {claim.payment && (
+                <>
+                  <dt className="text-muted-foreground">Payment</dt>
+                  <dd>
+                    {claim.payment.status === "PAID" && claim.payment.paidAt
+                      ? `${formatMoney(claim.payment.amount, claim.payment.currency)} paid ${formatMoment(claim.payment.paidAt)}`
+                      : `${formatMoney(claim.payment.amount, claim.payment.currency)} not paid yet`}
+                  </dd>
+                </>
+              )}
               <dt className="text-muted-foreground">Id</dt>
               <dd className="truncate font-mono text-caption">{claim.id}</dd>
             </dl>
@@ -191,9 +205,15 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
           )}
           <ClaimItems claim={claim} />
           <ClaimTimeline claim={claim} caseId={caseId} />
+          <section aria-labelledby="claim-case" className="flex flex-col gap-3">
+            <h2 id="claim-case" className="text-h4">
+              The claim&apos;s support case
+            </h2>
+            <RelatedCases about={{ claimId: claim.id }} />
+          </section>
           <section aria-labelledby="claim-cases" className="flex flex-col gap-3">
             <h2 id="claim-cases" className="text-h4">
-              Support cases about this trip
+              All support cases about this trip
             </h2>
             <RelatedCases about={{ bookingId: claim.bookingId }} />
           </section>
@@ -201,6 +221,14 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
       </div>
     </div>
   );
+}
+
+/** Where the money stands: the renter pays by card in their Resolution centre, the host is credited once it's paid. */
+function settlement(claim: DamageClaim) {
+  if (claim.payment?.status === "PAID") {
+    return `The renter paid${claim.payment.paidAt ? ` on ${formatMoment(claim.payment.paidAt)}` : ""}; the host's share is in their balance.`;
+  }
+  return "The renter pays by card in their Resolution centre; the host is credited once it's paid.";
 }
 
 function StateAlert({ claim }: { claim: DamageClaim }) {
@@ -221,7 +249,7 @@ function StateAlert({ claim }: { claim: DamageClaim }) {
             {formatMoment(claim.decision.decidedAt)}.
           </p>
           <p className="whitespace-pre-wrap">{claim.decision.note}</p>
-          {claim.decision.outcome !== "DENIED" && <p>Settlement: arranged by support with both sides.</p>}
+          {claim.decision.outcome !== "DENIED" && <p>{settlement(claim)}</p>}
         </AlertDescription>
       </Alert>
     );
@@ -250,8 +278,7 @@ function StateAlert({ claim }: { claim: DamageClaim }) {
       return (
         <Alert variant="success">
           <AlertDescription>
-            The renter accepted the claim: they owe {formatMoney(claim.claimedAmount, claim.currency)}. Settlement:
-            arranged by support with both sides.
+            The renter accepted the claim: they owe {formatMoney(claim.claimedAmount, claim.currency)}. {settlement(claim)}
           </AlertDescription>
         </Alert>
       );

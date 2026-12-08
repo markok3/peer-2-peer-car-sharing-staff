@@ -7,7 +7,7 @@ import { useRelatedCases } from "../hooks/useRelatedCases";
 import type { CasesAbout } from "../models/CasesAbout";
 import { CaseTable } from "./CaseTable";
 
-/** Every case about a car or a trip, newest first: for the car's and the trip's page. */
+/** Every case about a car, a trip or a claim, newest first: for the car's, the trip's and the claim's page. */
 export function RelatedCases({ about }: { about: CasesAbout }) {
   const view = useRelatedCases(about);
   if (view.loading) {
@@ -26,7 +26,9 @@ export function RelatedCases({ about }: { about: CasesAbout }) {
               ? "The cases couldn't be loaded."
               : "listingId" in about
                 ? "Nobody has written to us about this car."
-                : "Nobody has written to us about this trip."}
+                : "bookingId" in about
+                  ? "Nobody has written to us about this trip."
+                  : "No case follows this claim yet. It opens when the claim's next step happens."}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
