@@ -58,6 +58,8 @@ src/
 │   ├── cars/                   # car search, car page, remove / restore dialogs, damage history, HostCars
 │   ├── trips/                  # trip search, trip page (payment, inspections), cancel / goodwill dialogs, TripList
 │   ├── claims/                 # claims queue, claim page, decide dialog, notes, ClaimList for car/trip/account pages
+│   ├── earnings/               # a host's money (read-only): HostMoneyView on host pages, TripEarnings on trip/claim pages
+│   ├── media/                  # photo uploads through the backend's Media module (copied from the main frontend)
 │   └── macros/                 # macro list, create / edit / retire, MacroPicker for the composer
 ├── components/{ui,layout,providers,avatar}
 ├── lib/{api,auth,forms}, config/, store/, hooks/usePolling.ts
@@ -89,8 +91,17 @@ src/
   urgent first) and shows SLA due times (`formatDue`, overdue in red); its "Account" column carries an
   *Account suspended* / *Account closed* badge (`requesterAccountState`, `ACCOUNT_STATE`).
 - **Case view** (`CaseDetail`, `useStaffCase`): `getCase` fans out over the case and its entries
-  (`/cases/{id}/entries`, cursor `before`, `getOlderEntries`); reloaded every 5 s; entries merged by id. Public replies
-  and internal notes look different (`EntryItem`: notes in amber with a lock).
+  (`/cases/{id}/entries`, cursor `before`, `getOlderEntries`); reloaded every 5 s; entries merged by id. Laid out as a
+  chat (Marko, 2026-12-08: "fix the chat interface"): the conversation fills the screen (`lg:h-[calc(100dvh-8rem)]`,
+  the side panel scrolls on its own) with a header (back, subject, requester, topic, priority and status badges), the
+  reply clock and appeal note under it, a `ScrollArea` that stays at the newest entry unless the agent scrolled up,
+  and the composer always at the bottom. `entryThreadItems` adds day `Badge`s and groups bursts by author and kind;
+  `EntryItem` draws the requester on the left (initials `Avatar`), our replies on the right in the brand colour,
+  internal notes on the right in dashed amber with a lock, system lines centred; name above a burst, time under it.
+- **Photos (support photos):** entries carry `photos` (`EntryPhoto`: `PROCESSING`, `READY`, `REJECTED`), shown above
+  the text (`EntryPhotos`: grid, click opens the large one in a `Dialog`). The composer takes up to 10 photos (button
+  or paste; `useImageUpload("PUBLIC")` from `features/media`, `ComposerPhotos` with spinners and remove) for replies
+  and notes alike; sending waits for the uploads, and the text may be empty when photos go.
 - **Composer** (`EntryComposer`, `useEntryComposer`): tabs "Reply to <name>" and "Internal note"; a reply also sets what
   happens next (`then`: pending, solved or open; default pending); Ctrl/⌘+Enter sends; `MacroPicker` inserts a saved
   reply. Replying to an unassigned case assigns it to the agent (backend). Notes only (`notesOnlyBecause`, reason
@@ -144,6 +155,14 @@ the actions send it as `X-Support-Case`, so the audit log ties them to the case.
   The claim page lists it (`RelatedCases` with `{ claimId }`, `GET /v1/admin/support/cases?claimId=`) above all the
   trip's cases; the case page has a "Damage claim" card linking to `/claims/{claimId}?case=`.
 
+## Earnings (feature `earnings`, read-only)
+
+Balances' staff endpoints: `GET /v1/admin/balances/hosts/{hostId}` and `GET /v1/admin/balances/earnings?bookingId=`.
+A host's account page shows "Earnings and payouts" (`HostMoneyView`: frozen alert, balance, payout account state,
+earnings of trips and damage claims with fee, refunds and release day, payouts with attempts and failure); the trip
+page shows the host's earnings from the trip and its claim, the claim page the claim's earning once paid
+(`TripEarnings`). Staff change nothing here (goodwill refunds stay on the trip page); every read is in the audit log.
+
 ## Audit log (feature `audit`, supervisors)
 
 `GET /v1/admin/audit-log` (filters staff member, kind CHANGE / VIEW / SEARCH, target id, case id; 25 per page). The
@@ -159,5 +178,5 @@ topic; retired macros are kept (no deletes) but not offered in the picker.
 ## Not built yet
 
 Real-time updates (polling is enough for a small team), keyboard shortcuts beyond Ctrl/⌘+Enter, bulk actions, views
-per team, staff roles beyond STAFF and SUPERVISOR, attachments in replies, a staff OTP
+per team, staff roles beyond STAFF and SUPERVISOR, attachments other than photos, a staff OTP
 requirement (configure it in the staff realm before production).
