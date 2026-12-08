@@ -31,7 +31,7 @@ export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: Entry
     <form
       noValidate
       onSubmit={composer.onSubmit}
-      className={cn("flex flex-col gap-3 border-t p-3", note ? "bg-warning-soft/40" : "bg-card")}
+      className={cn("flex shrink-0 flex-col gap-2 border-t p-3", note ? "bg-warning-soft/40" : "bg-card")}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         {composer.canReply ? (
@@ -64,13 +64,13 @@ export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: Entry
           <Field data-invalid={fieldState.invalid} className="gap-1">
             <Textarea
               {...field}
-              rows={4}
+              rows={2}
               aria-label={note ? "Internal note" : `Reply to ${requesterName}`}
               aria-invalid={fieldState.invalid}
               placeholder={note ? "Only staff see notes." : `Write to ${requesterName}. Ctrl+Enter sends.`}
               onKeyDown={composer.onKeyDown}
               onPaste={composer.onPaste}
-              className="max-h-72 resize-y"
+              className="max-h-48 min-h-16 resize-none"
             />
             <FieldError errors={[fieldState.error]} />
           </Field>
