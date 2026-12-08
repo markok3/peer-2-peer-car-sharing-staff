@@ -39,7 +39,7 @@ const COPY = {
   termination: {
     title: "Terminate",
     effect:
-      "The account is shut for good unless an appeal succeeds: no bookings, no listings, and support only for the appeal. Open trips aren't cancelled.",
+      "The account is shut for good unless an appeal succeeds: no bookings, no listings, and support only for the appeal. Their open requests and confirmed trips are cancelled and refunded in full, and both sides are emailed. A trip under way goes on.",
     submit: "Terminate account",
   },
 } as const;
