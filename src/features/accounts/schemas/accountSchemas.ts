@@ -12,7 +12,7 @@ export type AccountSearchInput = z.infer<typeof accountSearchSchema>;
  * Article 17), so written to them, not about them.
  */
 export const restrictSchema = z.object({
-  reason: z.enum(["FRAUD", "SAFETY", "POLICY_BREACH", "PAYMENT_ABUSE", "FALSE_IDENTITY", "OTHER"], {
+  reason: z.enum(["FRAUD", "SAFETY", "POLICY_BREACH", "PAYMENT_ABUSE", "FALSE_IDENTITY", "UNPAID_CLAIM", "OTHER"], {
     error: "Pick a reason.",
   }),
   statement: z

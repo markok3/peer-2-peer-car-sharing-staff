@@ -57,7 +57,27 @@ export const ENTRY_LABEL: Record<string, string> = {
 
 /** How the renter's payment of what they owe stands (claims v2), from Payments; null while nothing is owed. */
 export type ClaimPaymentStatus = "DUE" | "PAYING" | "ACTION_REQUIRED" | "PROCESSING" | "PAID";
-export type ClaimPayment = { status: ClaimPaymentStatus; amount: number; currency: string; paidAt: string | null };
+export type ClaimPayment = {
+  status: ClaimPaymentStatus;
+  amount: number;
+  currency: string;
+  paidAt: string | null;
+  /** Claims v3: when it becomes overdue (the renter can't book; the card is charged when they agreed at checkout). */
+  payBy: string | null;
+  overdue: boolean;
+  /** The renter agreed at checkout that the card they booked with may be charged for it. */
+  autoChargeAllowed: boolean;
+  cardLast4: string | null;
+  /** When the card is charged automatically next; null when it won't be. */
+  nextAutomaticChargeAt: string | null;
+  autoAttempts: number;
+  /** Why the latest attempt failed, in the renter's words. */
+  lastFailure: string | null;
+  /** When the claim's case asked our team to act on the renter's account. */
+  escalatedAt: string | null;
+  /** When our protection fund paid the host; the renter still owes it until they pay. */
+  coveredAt: string | null;
+};
 
 export const CLAIM_PAYMENT: Record<ClaimPaymentStatus, { label: string; variant: BadgeVariant }> = {
   DUE: { label: "Payment due", variant: "warning-soft" },

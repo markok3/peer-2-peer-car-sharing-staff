@@ -154,6 +154,13 @@ the actions send it as `X-Support-Case`, so the audit log ties them to the case.
 - **The claim's support case (claims v2):** the backend opens an internal case for every claim and keeps it in step.
   The claim page lists it (`RelatedCases` with `{ claimId }`, `GET /v1/admin/support/cases?claimId=`) above all the
   trip's cases; the case page has a "Damage claim" card linking to `/claims/{claimId}?case=`.
+- **Unpaid claims (claims v3):** the backend collects them (reminder, overdue at 7 days: the renter can't book,
+  automatic charges of the card they booked with when they agreed at checkout, escalation at 14 days, the protection
+  fund paying the host at 30). `ClaimPaymentBadge` shows "Overdue" (and "Host paid by protection fund"); the claim
+  page's details add pay-by / overdue since, the automatic charge (tries, next, or "Not agreed at checkout"), the last
+  failure, when it was escalated and when the fund paid the host, and the host's earning shows once covered. The
+  claim's case asks for a decision when escalated; suspend the renter from their account with the reason "Unpaid
+  damage claim" (`UNPAID_CLAIM`, renters only: `restrictionReasonsFor(kind)`).
 
 ## Earnings (feature `earnings`, read-only)
 
