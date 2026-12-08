@@ -7,6 +7,8 @@ import { httpClient } from "./httpClient";
 type ServerRequest = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
+  /** The support case this action is taken for (staff audit log). */
+  caseId?: string;
 };
 
 /**

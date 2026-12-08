@@ -41,6 +41,8 @@ src/
 │   ├── page.tsx                # Case queues (?queue=MINE default, UNASSIGNED, OPEN, WAITING, INTERNAL, SOLVED, CLOSED)
 │   ├── cases/[caseId]/         # One case: thread, reply / internal note, macros, controls, requester panel
 │   ├── macros/                 # Saved replies
+│   ├── accounts/               # Search renters and hosts; accounts/[renters|hosts]/[id]?case= one account
+│   ├── audit-log/              # Staff audit log (supervisors)
 │   ├── login/route.ts          # Starts the Keycloak login (staff realm)
 │   └── api/auth/[...nextauth]/ # Auth.js callbacks
 ├── auth.ts                     # NextAuth: one Keycloak provider (keycloak-staff), own cookie names
@@ -48,6 +50,8 @@ src/
 ├── features/
 │   ├── auth/                   # getCurrentStaff, logOut, LogOutButton
 │   ├── cases/                  # queues, stats, case view, composer, controls, requester panel, open a case
+│   ├── accounts/               # account search, account page, suspend / terminate / reinstate dialogs
+│   ├── audit/                  # audit log page and the AuditTable an account page reuses
 │   └── macros/                 # macro list, create / edit / retire, MacroPicker for the composer
 ├── components/{ui,layout,providers,avatar}
 ├── lib/{api,auth,forms}, config/, store/, hooks/usePolling.ts
@@ -94,6 +98,22 @@ src/
 - **Open a case** (`OpenCaseDialog`, `useOpenCaseForm`): staff open a case for a renter or host (`POST /cases`), as a
   conversation with them or as an internal case they never see.
 
+## Accounts (feature `accounts`, support v6)
+
+`GET /v1/admin/renters|hosts?q=&status=&page=` (name, email or id), `GET /{id}`, `POST /{id}/suspension`,
+`/termination` (supervisors only; the button is hidden for others and the API refuses them), `/reinstatement`. A
+restriction needs a reason and a statement of reasons (20–2000 characters) that the account holder gets by email with
+a 6-month appeal deadline. Opened from a case (`Open account` in the requester panel) the page carries `?case=`, and
+the actions send it as `X-Support-Case`, so the audit log ties them to the case. Appeals arrive as cases with topic
+`APPEAL`; the case page warns the agent who took the decision (`restrictedBy`), and the API refuses their replies.
+
+## Audit log (feature `audit`, supervisors)
+
+`GET /v1/admin/audit-log` (filters staff member, kind CHANGE / VIEW / SEARCH, target id, case id; 25 per page). The
+session carries the staff realm's roles (`session.roles`, read from the access token in `auth.ts`);
+`getCurrentStaff().isSupervisor` decides what the console shows, the API decides what is allowed. An account page
+shows supervisors that account's staff history (`AuditTable` with `targetId`).
+
 ## Macros (feature `macros`)
 
 `GET|POST /v1/admin/support/macros`, `PUT /{id}`, `POST /{id}/retirement`. A macro has a title, a body and optionally a
@@ -102,5 +122,5 @@ topic; retired macros are kept (no deletes) but not offered in the picker.
 ## Not built yet
 
 Real-time updates (polling is enough for a small team), keyboard shortcuts beyond Ctrl/⌘+Enter, bulk actions, views
-per team, staff roles inside the console (every staff account can do everything), attachments in replies, a staff OTP
+per team, staff roles beyond STAFF and SUPERVISOR, attachments in replies, a staff OTP
 requirement (configure it in the staff realm before production).

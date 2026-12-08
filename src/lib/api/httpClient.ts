@@ -6,13 +6,14 @@ type RequestOptions = {
   body?: unknown;
   /** Keycloak access token of the logged-in staff member. */
   accessToken?: string;
+  /** The support case a staff action is taken for: sent as `X-Support-Case`, kept in the staff audit log. */
+  caseId?: string;
   signal?: AbortSignal;
 };
 
 /**
  * Calls the Spring Boot API. Resolves with the parsed JSON body; rejects with an {@link ApiError}.
- * The access token goes in the Authorization header; the API derives the staff member
- * host) from it.
+ * The access token goes in the Authorization header; the API derives the staff member from it.
  */
 export async function httpClient<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
@@ -21,6 +22,9 @@ export async function httpClient<T>(path: string, options: RequestOptions = {}):
   }
   if (options.accessToken) {
     headers.Authorization = `Bearer ${options.accessToken}`;
+  }
+  if (options.caseId) {
+    headers["X-Support-Case"] = options.caseId;
   }
 
   let response: Response;

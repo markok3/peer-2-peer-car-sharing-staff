@@ -26,7 +26,7 @@ export async function StaffSidebar() {
         </Badge>
       </SidebarHeader>
       <SidebarContent>
-        <StaffSidebarNav />
+        <StaffSidebarNav isSupervisor={staff?.isSupervisor ?? false} />
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
