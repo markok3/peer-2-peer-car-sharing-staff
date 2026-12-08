@@ -5,6 +5,7 @@ import * as api from "../api/staffCasesApi";
 import type { CasePriority, CaseStatus, RequesterKind } from "../models/caseEnums";
 import type { CaseQueue } from "../models/CaseQueue";
 import type { EntryInput, OpenCaseInput } from "../schemas/staffSchemas";
+import type { CasesAbout } from "../models/CasesAbout";
 
 const fail = (error: unknown) => error as ApiError;
 
@@ -47,6 +48,18 @@ export const loadRequester = createAppAsyncThunk(
   async ({ kind, requesterId }: { kind: RequesterKind; requesterId: string }, { rejectWithValue }) => {
     try {
       return await unwrap(api.getRequester(kind, requesterId));
+    } catch (error) {
+      return rejectWithValue(fail(error));
+    }
+  },
+);
+
+/** Cases about a car or a trip, for its page. */
+export const loadRelatedCases = createAppAsyncThunk(
+  "cases/loadRelated",
+  async (about: CasesAbout, { rejectWithValue }) => {
+    try {
+      return await unwrap(api.getRelatedCases(about));
     } catch (error) {
       return rejectWithValue(fail(error));
     }
