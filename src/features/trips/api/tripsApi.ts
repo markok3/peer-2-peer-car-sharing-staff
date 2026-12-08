@@ -2,7 +2,15 @@
 
 import type { ApiResult } from "@/lib/api/apiResult";
 import { callApi } from "@/lib/api/serverApi";
-import type { BookingStatus, Inspection, StaffTrip, Trip, TripPayment, TripSearchPage } from "../models/Trip";
+import type {
+  BookingStatus,
+  Inspection,
+  StaffTrip,
+  Trip,
+  TripDeposit,
+  TripPayment,
+  TripSearchPage,
+} from "../models/Trip";
 import type { CancelTripInput, GoodwillInput } from "../schemas/tripSchemas";
 
 // Booking's, Payments' and Inspections' staff endpoints (STAFF): `/v1/admin/bookings/**`, `/v1/admin/trip-payments`,
@@ -41,9 +49,10 @@ const withNames = (payment: TripPayment | undefined, agents: Agent[]): TripPayme
 /** The trip, its payment and both inspections, in one round trip. */
 export async function getTrip(bookingId: string): Promise<ApiResult<StaffTrip>> {
   const id = encodeURIComponent(bookingId);
-  const [booking, payments, inspections, agents] = await Promise.all([
+  const [booking, payments, deposit, inspections, agents] = await Promise.all([
     callApi<StaffBookingResponse>(`/v1/admin/bookings/${id}`),
     callApi<TripPayment[]>(`/v1/admin/trip-payments?bookingId=${id}`),
+    callApi<TripDeposit | null>(`/v1/admin/trip-deposits/${id}`),
     callApi<Inspection[]>(`/v1/admin/trip-inspections/${id}`),
     callApi<Agent[]>("/v1/admin/support/agents"),
   ]);
@@ -56,6 +65,7 @@ export async function getTrip(bookingId: string): Promise<ApiResult<StaffTrip>> 
       trip: booking.data.booking,
       answeredAt: booking.data.answeredAt,
       payment: payments.ok ? withNames(payments.data[0], agents.ok ? agents.data : []) : null,
+      deposit: deposit.ok ? (deposit.data ?? null) : null,
       inspections: inspections.ok ? inspections.data : [],
     },
   };
