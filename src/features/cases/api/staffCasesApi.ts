@@ -61,7 +61,7 @@ export async function getRequester(
 ): Promise<ApiResult<{ account: RequesterAccount | null; cases: StaffCaseSummary[] }>> {
   const path = kind === "HOST" ? "/v1/admin/hosts/" : "/v1/admin/renters/";
   const [account, cases] = await Promise.all([
-    callApi<RequesterAccount & { driverLicense?: unknown; licenseCheck?: { status?: string } | null }>(
+    callApi<RequesterAccount & { driverLicense?: { verified?: boolean } | null; licenseCheck?: { status?: string } | null }>(
       `${path}${encodeURIComponent(requesterId)}`,
     ),
     callApi<StaffCaseSummary[]>(
@@ -78,7 +78,7 @@ export async function getRequester(
         lastName: account.data.lastName,
         email: account.data.email,
         status: account.data.status,
-        licenseVerified: kind === "RENTER" ? Boolean(account.data.driverLicense) : undefined,
+        licenseVerified: kind === "RENTER" ? Boolean(account.data.driverLicense?.verified) : undefined,
         phoneNumber: kind === "HOST" ? (account.data.phoneNumber ?? null) : undefined,
       }
     : null;
