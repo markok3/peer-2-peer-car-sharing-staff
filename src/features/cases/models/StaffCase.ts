@@ -34,6 +34,9 @@ export type StaffCaseSummary = {
   assigneeId: string | null;
   assigneeName: string | null;
   bookingId: string | null;
+  /** The car the case is about (support v6), with its name as it was when the case was opened. */
+  listingId: string | null;
+  listingCarName: string | null;
   lastPreview: string | null;
   lastAuthor: EntryAuthor | null;
   lastActivityAt: string;
@@ -44,7 +47,9 @@ export type StaffCaseSummary = {
 };
 
 /** A whole case (backend `StaffCaseResponse`): `trip` is how Booking sees it now, `tripAsOpened` the copy. */
-export type StaffCase = Omit<StaffCaseSummary, "bookingId" | "satisfactionRating"> & {
+export type StaffCase = Omit<StaffCaseSummary, "bookingId" | "listingId" | "listingCarName" | "satisfactionRating"> & {
+  /** The car the case is about (support v6). */
+  listing: { listingId: string; carName: string | null } | null;
   /** The staff member who suspended or terminated the requester: they can't reply to or take an appeal. */
   restrictedBy: string | null;
   trip: CaseTrip | null;

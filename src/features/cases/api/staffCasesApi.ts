@@ -4,6 +4,7 @@ import type { ApiResult } from "@/lib/api/apiResult";
 import { callApi } from "@/lib/api/serverApi";
 import type { CasePriority, CaseStatus, RequesterKind } from "../models/caseEnums";
 import type { CaseQueue } from "../models/CaseQueue";
+import type { CasesAbout } from "../models/CasesAbout";
 import type {
   Agent,
   RequesterAccount,
@@ -85,6 +86,12 @@ export async function getRequester(
   return { ok: true, data: { account: accountData, cases: cases.data } };
 }
 
+/** Every case about a car or a trip, newest first (support v6). */
+export async function getRelatedCases(about: CasesAbout) {
+  const param = "listingId" in about ? `listingId=${encodeURIComponent(about.listingId)}` : `bookingId=${encodeURIComponent(about.bookingId)}`;
+  return callApi<StaffCaseSummary[]>(`/v1/admin/support/cases?${param}`);
+}
+
 export async function getAgents() {
   return callApi<Agent[]>("/v1/admin/support/agents");
 }
@@ -121,6 +128,7 @@ export async function openCase(input: OpenCaseInput) {
       topic: input.topic,
       subject: input.subject.trim(),
       bookingId: input.bookingId === "" ? null : input.bookingId,
+      listingId: input.listingId === "" ? null : input.listingId,
       message: input.message.trim(),
     },
   });
