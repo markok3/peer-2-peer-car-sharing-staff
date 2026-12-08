@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { OpenCaseDialog, RelatedCases } from "@/features/cases";
+import { TripEarnings } from "@/features/earnings";
 import { useClaim } from "../hooks/useClaims";
 import { decisionReasonLabel, formatDay, formatMoment, formatMoney, type DamageClaim } from "../models/Claim";
 import { ClaimItems } from "./ClaimItems";
@@ -211,6 +212,19 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
             </h2>
             <RelatedCases about={{ claimId: claim.id }} />
           </section>
+          {claim.payment?.status === "PAID" && (
+            <section aria-labelledby="claim-earning" className="flex flex-col gap-3">
+              <h2 id="claim-earning" className="text-h4">
+                Host&apos;s earning from this claim
+              </h2>
+              <TripEarnings
+                bookingId={claim.bookingId}
+                claimId={claim.id}
+                caseId={caseId}
+                emptyText="The payment is on its way to the host's earnings."
+              />
+            </section>
+          )}
           <section aria-labelledby="claim-cases" className="flex flex-col gap-3">
             <h2 id="claim-cases" className="text-h4">
               All support cases about this trip

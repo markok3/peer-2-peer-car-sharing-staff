@@ -24,3 +24,26 @@ export function formatDue(iso: string, now = Date.now()): string {
 /** "8 Dec": a trip date. */
 export const formatDay = (isoDate: string) =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(new Date(`${isoDate}T00:00:00`));
+
+/** "14:05": when an entry was written (the day is on the separator above it). */
+export const formatEntryTime = (iso: string, locale = "en-GB") =>
+  new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+
+/** The day separator in a case's thread: "Today", "Yesterday", "Mon 7 Dec" or "7 Dec 2025". */
+export function formatEntryDay(iso: string, locale = "en-GB", now = new Date()): string {
+  const date = new Date(iso);
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  if (date.toDateString() === now.toDateString()) {
+    return "Today";
+  }
+  if (date.toDateString() === yesterday.toDateString()) {
+    return "Yesterday";
+  }
+  return new Intl.DateTimeFormat(
+    locale,
+    date.getFullYear() === now.getFullYear()
+      ? { weekday: "short", day: "numeric", month: "short" }
+      : { day: "numeric", month: "short", year: "numeric" },
+  ).format(date);
+}

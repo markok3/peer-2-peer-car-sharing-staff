@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AuditTable } from "@/features/audit";
 import { HostCars } from "@/features/cars";
 import { AccountCases } from "@/features/cases";
+import { HostMoneyView } from "@/features/earnings";
 import { ClaimList } from "@/features/claims";
 import { TripList } from "@/features/trips";
 import { useAccount } from "../hooks/useAccount";
@@ -196,6 +197,14 @@ export function AccountDetail({ kind, accountId, caseId, isSupervisor }: Account
             Cars
           </h2>
           <HostCars hostId={accountId} />
+        </section>
+      )}
+      {kind === "HOST" && (
+        <section aria-labelledby="account-money" className="flex flex-col gap-3">
+          <h2 id="account-money" className="text-h4">
+            Earnings and payouts
+          </h2>
+          <HostMoneyView hostId={accountId} caseId={caseId} />
         </section>
       )}
       <section aria-labelledby="account-trips" className="flex flex-col gap-3">
