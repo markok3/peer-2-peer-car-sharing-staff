@@ -4,7 +4,7 @@ import type { ApiResult } from "@/lib/api/apiResult";
 import { callApi } from "@/lib/api/serverApi";
 import type { CasePriority, CaseStatus, RequesterKind } from "../models/caseEnums";
 import type { CaseQueue } from "../models/CaseQueue";
-import type { CasesAbout } from "../models/CasesAbout";
+import { aboutQuery, type CasesAbout } from "../models/CasesAbout";
 import type {
   Agent,
   RequesterAccount,
@@ -86,10 +86,10 @@ export async function getRequester(
   return { ok: true, data: { account: accountData, cases: cases.data } };
 }
 
-/** Every case about a car or a trip, newest first (support v6). */
+/** Every case about a car or a trip (support v6) or following a damage claim (claims v2), newest first. */
 export async function getRelatedCases(about: CasesAbout) {
-  const param = "listingId" in about ? `listingId=${encodeURIComponent(about.listingId)}` : `bookingId=${encodeURIComponent(about.bookingId)}`;
-  return callApi<StaffCaseSummary[]>(`/v1/admin/support/cases?${param}`);
+  const { param, id } = aboutQuery(about);
+  return callApi<StaffCaseSummary[]>(`/v1/admin/support/cases?${param}=${encodeURIComponent(id)}`);
 }
 
 export async function getAgents() {

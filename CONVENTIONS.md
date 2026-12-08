@@ -137,8 +137,12 @@ the actions send it as `X-Support-Case`, so the audit log ties them to the case.
   `WITHDRAWN`, `ALL`; counts from `/stats`), or `listingId` / `bookingId` / `hostId` / `renterId` for `ClaimList` on
   the car, trip and account pages. The claim page shows the items with the host's photos and the damage reported at
   return, the renter's answer, the history with staff-only notes (`POST /{id}/notes`) and, while `IN_REVIEW`, "Decide"
-  (`POST /{id}/decision`: amount 0..claimed, reason, a note both sides are emailed; final). Settlement is arranged by
-  support for now: no money moves from the console.
+  (`POST /{id}/decision`: amount 0..claimed, reason, a note both sides are emailed; final). No money moves from the
+  console: the renter pays what they owe by card in the main app's Resolution centre (claims v2), and the claim shows
+  it (`payment`, `ClaimPaymentBadge` on the page and in the queue).
+- **The claim's support case (claims v2):** the backend opens an internal case for every claim and keeps it in step.
+  The claim page lists it (`RelatedCases` with `{ claimId }`, `GET /v1/admin/support/cases?claimId=`) above all the
+  trip's cases; the case page has a "Damage claim" card linking to `/claims/{claimId}?case=`.
 
 ## Audit log (feature `audit`, supervisors)
 
