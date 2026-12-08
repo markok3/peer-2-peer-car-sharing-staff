@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { Controller } from "react-hook-form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -18,28 +19,43 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { useOpenCaseForm } from "../hooks/useOpenCaseForm";
+import { useOpenCaseForm, type OpenCasePreset } from "../hooks/useOpenCaseForm";
 import { KIND, TOPIC, topicsFor } from "../models/caseEnums";
 
+type OpenCaseDialogProps = {
+  /** Opened from a car's or a trip's page: the account and what it is about are fixed. */
+  preset?: OpenCasePreset;
+  trigger?: ReactNode;
+  /** What the case will be about, in words ("about the Tesla Model 3, trip 3 to 7 Dec"). */
+  aboutLabel?: string;
+};
+
 /** "Open a case" for a renter or host who reached us another way; the first message goes to them in the app. */
-export function OpenCaseDialog() {
-  const view = useOpenCaseForm();
+export function OpenCaseDialog({ preset, trigger, aboutLabel }: OpenCaseDialogProps = {}) {
+  const view = useOpenCaseForm(preset);
+  const formId = preset ? `open-case-${preset.requesterKind}-${preset.listingId ?? preset.bookingId ?? preset.requesterId}` : "open-case-form";
   return (
-    <Dialog open={view.open} onOpenChange={view.setOpen}>
+    <Dialog open={view.open} onOpenChange={view.onOpenChange}>
       <DialogTrigger asChild>
-        <Button>
-          <Plus /> Open a case
-        </Button>
+        {trigger ?? (
+          <Button>
+            <Plus /> Open a case
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Open a case</DialogTitle>
+          <DialogTitle>{preset ? `Open a case for ${preset.requesterName ?? (preset.requesterKind === "HOST" ? "the host" : "the renter")}` : "Open a case"}</DialogTitle>
           <DialogDescription>
-            For a renter or host who called or emailed. They see the case and your first message in the app.
+            {preset
+              ? `${aboutLabel ? `${aboutLabel}. ` : ""}They see the case and your first message in the app.`
+              : "For a renter or host who called or emailed. They see the case and your first message in the app."}
           </DialogDescription>
         </DialogHeader>
-        <form noValidate onSubmit={view.onSubmit} id="open-case-form">
+        <form noValidate onSubmit={view.onSubmit} id={formId}>
           <FieldGroup>
+            {!preset && (
+              <>
             <Controller
               name="requesterKind"
               control={view.form.control}
@@ -73,6 +89,8 @@ export function OpenCaseDialog() {
                 </Field>
               )}
             />
+              </>
+            )}
             <Controller
               name="topic"
               control={view.form.control}
@@ -106,6 +124,7 @@ export function OpenCaseDialog() {
                 </Field>
               )}
             />
+            {!preset && (
             <Controller
               name="bookingId"
               control={view.form.control}
@@ -118,6 +137,7 @@ export function OpenCaseDialog() {
                 </Field>
               )}
             />
+            )}
             <Controller
               name="message"
               control={view.form.control}
@@ -137,7 +157,7 @@ export function OpenCaseDialog() {
           </FieldGroup>
         </form>
         <DialogFooter>
-          <Button type="submit" form="open-case-form" disabled={view.saving}>
+          <Button type="submit" form={formId} disabled={view.saving}>
             {view.saving && <Spinner />} Open case
           </Button>
         </DialogFooter>

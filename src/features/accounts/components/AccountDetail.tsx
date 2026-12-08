@@ -9,7 +9,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AuditTable } from "@/features/audit";
+import { HostCars } from "@/features/cars";
 import { AccountCases } from "@/features/cases";
+import { TripList } from "@/features/trips";
 import { useAccount } from "../hooks/useAccount";
 import {
   RESTRICTION_REASON,
@@ -186,6 +188,24 @@ export function AccountDetail({ kind, accountId, caseId, isSupervisor }: Account
           <AccountCases kind={kind} accountId={accountId} />
         </section>
       </div>
+
+      {kind === "HOST" && (
+        <section aria-labelledby="account-cars" className="flex flex-col gap-3">
+          <h2 id="account-cars" className="text-h4">
+            Cars
+          </h2>
+          <HostCars hostId={accountId} />
+        </section>
+      )}
+      <section aria-labelledby="account-trips" className="flex flex-col gap-3">
+        <h2 id="account-trips" className="text-h4">
+          Trips
+        </h2>
+        <TripList
+          filter={kind === "HOST" ? { hostId: accountId } : { renterId: accountId }}
+          emptyText={kind === "HOST" ? "Nobody has booked their cars yet." : "They haven't booked a trip."}
+        />
+      </section>
 
       {isSupervisor && (
         <section aria-labelledby="account-history" className="flex flex-col gap-3">
