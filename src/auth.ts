@@ -2,6 +2,7 @@ import NextAuth, { customFetch } from "next-auth";
 import Keycloak from "next-auth/providers/keycloak";
 import { serverEnv } from "@/config/serverEnv";
 import { COOKIE_PREFIX, issuer, keycloakFetch, PROVIDER_ID, SESSION_MAX_AGE_SECONDS } from "@/lib/auth/keycloak";
+import { accessTokenRoles } from "@/lib/auth/accessTokenRoles";
 import { linkAgent } from "@/lib/auth/linkAgent";
 import { needsRefresh, refreshAccessToken } from "@/lib/auth/refreshAccessToken";
 
@@ -71,6 +72,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       session.agentId = token.agentId;
       session.accessToken = token.accessToken;
       session.error = token.error;
+      session.roles = accessTokenRoles(token.accessToken);
       return session;
     },
   },
