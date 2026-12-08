@@ -26,6 +26,7 @@ import {
 import { CancelTripDialog } from "./CancelTripDialog";
 import { GoodwillDialog } from "./GoodwillDialog";
 import { InspectionsCompare } from "./InspectionsCompare";
+import { DepositCard } from "./DepositCard";
 import { PaymentCard } from "./PaymentCard";
 import { TripStatusBadge } from "./TripStatusBadge";
 
@@ -85,7 +86,7 @@ export function TripDetail({ bookingId, caseId, isSupervisor }: TripDetailProps)
     );
   }
 
-  const { trip, payment, inspections, answeredAt } = view.trip;
+  const { trip, payment, deposit, inspections, answeredAt } = view.trip;
   const carName = trip.carName ?? "car";
   const about = `About the trip in the ${carName}, ${tripDates(trip)}`;
   return (
@@ -227,6 +228,7 @@ export function TripDetail({ bookingId, caseId, isSupervisor }: TripDetailProps)
         </Card>
         <div className="flex min-w-0 flex-col gap-6">
           <PaymentCard payment={payment} />
+          {deposit && <DepositCard deposit={deposit} />}
           <section aria-labelledby="trip-earnings" className="flex flex-col gap-3">
             <h2 id="trip-earnings" className="text-h4">
               Host&apos;s earnings
