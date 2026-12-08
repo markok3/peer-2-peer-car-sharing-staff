@@ -24,7 +24,7 @@ import { RequesterPanel } from "./RequesterPanel";
  * A case in the console: the whole thread with internal notes (new entries within seconds), the reply or note box,
  * and beside it the case's status, priority and assignee, the reply clock, the trip and the requester.
  */
-export function CaseDetail({ caseId }: { caseId: string }) {
+export function CaseDetail({ caseId, agentId }: { caseId: string; agentId: string | null }) {
   const view = useStaffCase(caseId);
   const bottom = useRef<HTMLDivElement>(null);
   const lastSequence = view.entries.at(-1)?.sequence ?? 0;
@@ -87,6 +87,16 @@ export function CaseDetail({ caseId }: { caseId: string }) {
           {supportCase.origin === "STAFF" ? " by staff" : ""}
         </p>
       </div>
+
+      {supportCase.topic === "APPEAL" && (
+        <Alert variant={supportCase.restrictedBy && supportCase.restrictedBy === agentId ? "warning" : "info"}>
+          <AlertDescription>
+            {supportCase.restrictedBy && supportCase.restrictedBy === agentId
+              ? "You took the decision this appeal is about, so another agent must handle it. You can still add notes."
+              : "An appeal of a suspension or termination. Look at the decision afresh, and reinstate the account from its page if the appeal succeeds."}
+          </AlertDescription>
+        </Alert>
+      )}
 
       {supportCase.replyDueAt && (
         <Alert variant={supportCase.breached ? "error" : "info"}>

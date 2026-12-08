@@ -5,7 +5,7 @@ export type CaseStatus = "NEW" | "OPEN" | "PENDING" | "ON_HOLD" | "SOLVED" | "CL
 export type CasePriority = "URGENT" | "HIGH" | "NORMAL" | "LOW";
 export type CaseOrigin = "REQUESTER" | "STAFF" | "SYSTEM";
 /** What the account's owner reported about the requester's account; `null` on a case: usable. */
-export type RequesterAccountState = "SUSPENDED" | "CLOSED";
+export type RequesterAccountState = "SUSPENDED" | "TERMINATED" | "CLOSED";
 export type EntryAuthor = "REQUESTER" | "AGENT" | "SYSTEM";
 export type EntryVisibility = "PUBLIC" | "INTERNAL";
 export type CaseTopic =
@@ -17,6 +17,7 @@ export type CaseTopic =
   | "ACCOUNT"
   | "LISTING"
   | "SAFETY"
+  | "APPEAL"
   | "OTHER";
 
 type BadgeVariant = "destructive-soft" | "warning-soft" | "info-soft" | "neutral-soft" | "success-soft" | "primary-soft";
@@ -46,19 +47,24 @@ export const TOPIC: Record<CaseTopic, string> = {
   ACCOUNT: "Account",
   LISTING: "Listing",
   SAFETY: "Safety",
+  APPEAL: "Appeal",
   OTHER: "Other",
 };
 
-/** Topics a requester of this kind may have (payouts and listings are hosts' only). */
+/**
+ * Topics staff may open a case on for a requester of this kind (payouts and listings are hosts' only; only the account
+ * holder appeals).
+ */
 export const topicsFor = (kind: RequesterKind): CaseTopic[] =>
   (Object.keys(TOPIC) as CaseTopic[]).filter(
-    (topic) => kind === "HOST" || (topic !== "PAYOUTS" && topic !== "LISTING"),
+    (topic) => topic !== "APPEAL" && (kind === "HOST" || (topic !== "PAYOUTS" && topic !== "LISTING")),
   );
 
 export const KIND: Record<RequesterKind, string> = { RENTER: "Renter", HOST: "Host" };
 
 export const ACCOUNT_STATE: Record<RequesterAccountState, string> = {
   SUSPENDED: "Account suspended",
+  TERMINATED: "Account terminated",
   CLOSED: "Account closed",
 };
 
