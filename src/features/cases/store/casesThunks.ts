@@ -82,7 +82,7 @@ export const postEntry = createAppAsyncThunk(
     { dispatch, rejectWithValue },
   ) => {
     try {
-      const entry = await unwrap(note ? api.addNote(caseId, input.text) : api.reply(caseId, input));
+      const entry = await unwrap(note ? api.addNote(caseId, input.text, input.photoIds) : api.reply(caseId, input));
       await dispatch(loadCase({ caseId, silent: true }));
       return entry;
     } catch (error) {

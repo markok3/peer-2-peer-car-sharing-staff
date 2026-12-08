@@ -1,6 +1,7 @@
 "use client";
 
-import { Lock, SendHorizontal } from "lucide-react";
+import { useRef } from "react";
+import { ImagePlus, Lock, SendHorizontal } from "lucide-react";
 import { Controller } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError } from "@/components/ui/field";
@@ -12,6 +13,7 @@ import { MacroPicker } from "@/features/macros";
 import { cn } from "@/lib/utils";
 import { useEntryComposer, type ComposerMode } from "../hooks/useEntryComposer";
 import { REPLY_THEN, STATUS } from "../models/caseEnums";
+import { ComposerPhotos } from "./ComposerPhotos";
 
 type EntryComposerProps = {
   caseId: string;
@@ -20,10 +22,11 @@ type EntryComposerProps = {
   requesterName: string;
 };
 
-/** Reply to the requester (and what the case becomes) or add an internal note; macros fill in the text. */
+/** Reply to the requester (and what the case becomes) or add an internal note, with photos; macros fill in the text. */
 export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: EntryComposerProps) {
   const composer = useEntryComposer(caseId, notesOnlyBecause !== null);
   const note = composer.mode === "note";
+  const fileInput = useRef<HTMLInputElement>(null);
   return (
     <form
       noValidate
@@ -47,6 +50,13 @@ export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: Entry
         )}
         {!note && <MacroPicker onPick={composer.insert} />}
       </div>
+      {composer.photos.length > 0 && (
+        <ComposerPhotos
+          photos={composer.photos}
+          rejectedCount={composer.rejectedCount}
+          onRemove={composer.removePhoto}
+        />
+      )}
       <Controller
         name="text"
         control={composer.form.control}
@@ -59,6 +69,7 @@ export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: Entry
               aria-invalid={fieldState.invalid}
               placeholder={note ? "Only staff see notes." : `Write to ${requesterName}. Ctrl+Enter sends.`}
               onKeyDown={composer.onKeyDown}
+              onPaste={composer.onPaste}
               className="max-h-72 resize-y"
             />
             <FieldError errors={[fieldState.error]} />
@@ -66,6 +77,28 @@ export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: Entry
         )}
       />
       <div className="flex flex-wrap items-center justify-end gap-2">
+        <input
+          ref={fileInput}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          hidden
+          onChange={(event) => {
+            void composer.addPhotos(Array.from(event.target.files ?? []));
+            event.target.value = "";
+          }}
+        />
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="mr-auto"
+          aria-label="Add photos"
+          title="Add photos (or paste them)"
+          onClick={() => fileInput.current?.click()}
+        >
+          <ImagePlus />
+        </Button>
         {!note && (
           <Controller
             name="then"
@@ -86,7 +119,7 @@ export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: Entry
             )}
           />
         )}
-        <Button type="submit" variant={note ? "outline" : "default"} disabled={composer.sending}>
+        <Button type="submit" variant={note ? "outline" : "default"} disabled={composer.sending || composer.uploading}>
           {composer.sending ? <Spinner /> : note ? <Lock /> : <SendHorizontal />} {note ? "Add note" : "Send reply"}
         </Button>
       </div>
