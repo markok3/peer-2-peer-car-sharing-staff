@@ -45,6 +45,7 @@ src/
 │   ├── audit-log/              # Staff audit log (supervisors)
 │   ├── cars/                   # Search every car; cars/[listingId]?case= one car
 │   ├── trips/                  # Search every trip; trips/[bookingId]?case= one trip
+│   ├── claims/                 # Damage claims queue; claims/[claimId]?case= one claim
 │   ├── login/route.ts          # Starts the Keycloak login (staff realm)
 │   └── api/auth/[...nextauth]/ # Auth.js callbacks
 ├── auth.ts                     # NextAuth: one Keycloak provider (keycloak-staff), own cookie names
@@ -56,6 +57,7 @@ src/
 │   ├── audit/                  # audit log page and the AuditTable an account page reuses
 │   ├── cars/                   # car search, car page, remove / restore dialogs, damage history, HostCars
 │   ├── trips/                  # trip search, trip page (payment, inspections), cancel / goodwill dialogs, TripList
+│   ├── claims/                 # claims queue, claim page, decide dialog, notes, ClaimList for car/trip/account pages
 │   └── macros/                 # macro list, create / edit / retire, MacroPicker for the composer
 ├── components/{ui,layout,providers,avatar}
 ├── lib/{api,auth,forms}, config/, store/, hooks/usePolling.ts
@@ -128,6 +130,15 @@ the actions send it as `X-Support-Case`, so the audit log ties them to the case.
 - **From a case:** the case page links its trip and car with `?case=`, so actions there go to the audit log with the
   case. `OpenCaseDialog` takes a `preset` (account, topic, `listingId` or `bookingId`) for "Case with the renter /
   host" on a trip and "Case with the host" on a car. An account page lists a host's cars and anyone's trips.
+
+## Damage claims (feature `claims`, support v6 slice 3)
+
+- `GET /v1/admin/claims?status=` (tabs: `IN_REVIEW` "Needs a decision" first, `FILED`, `ACCEPTED`, `DECIDED`,
+  `WITHDRAWN`, `ALL`; counts from `/stats`), or `listingId` / `bookingId` / `hostId` / `renterId` for `ClaimList` on
+  the car, trip and account pages. The claim page shows the items with the host's photos and the damage reported at
+  return, the renter's answer, the history with staff-only notes (`POST /{id}/notes`) and, while `IN_REVIEW`, "Decide"
+  (`POST /{id}/decision`: amount 0..claimed, reason, a note both sides are emailed; final). Settlement is arranged by
+  support for now: no money moves from the console.
 
 ## Audit log (feature `audit`, supervisors)
 
