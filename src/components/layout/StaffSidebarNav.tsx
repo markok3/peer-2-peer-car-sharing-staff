@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, MessageSquareText, ScrollText, UsersRound } from "lucide-react";
+import { CalendarDays, Car, Inbox, MessageSquareText, ScrollText, UsersRound } from "lucide-react";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -14,6 +14,8 @@ import {
 const NAV = [
   { href: "/", label: "Cases", icon: Inbox, active: (path: string) => path === "/" || path.startsWith("/cases") },
   { href: "/accounts", label: "Accounts", icon: UsersRound, active: (path: string) => path.startsWith("/accounts") },
+  { href: "/cars", label: "Cars", icon: Car, active: (path: string) => path.startsWith("/cars") },
+  { href: "/trips", label: "Trips", icon: CalendarDays, active: (path: string) => path.startsWith("/trips") },
   { href: "/macros", label: "Macros", icon: MessageSquareText, active: (path: string) => path.startsWith("/macros") },
 ];
 
