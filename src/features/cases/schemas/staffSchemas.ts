@@ -17,6 +17,7 @@ export const openCaseSchema = z.object({
   ),
   subject: z.string().trim().min(3, "At least 3 characters.").max(120, "At most 120 characters."),
   bookingId: z.union([z.literal(""), z.uuid({ error: "A booking id is a UUID, or leave it empty." })]),
+  listingId: z.union([z.literal(""), z.uuid({ error: "A listing id is a UUID, or leave it empty." })]),
   message: z.string().trim().min(1, "Write the first message to the requester.").max(5000),
 });
 export type OpenCaseInput = z.infer<typeof openCaseSchema>;

@@ -10,7 +10,18 @@ import {
   type StaffEntry,
   type SupportStats,
 } from "../models/StaffCase";
-import { changeCase, loadAgents, loadCase, loadOlderEntries, loadQueue, loadRequester, postEntry } from "./casesThunks";
+import { aboutKey } from "../models/CasesAbout";
+import {
+  changeCase,
+  loadAgents,
+  loadCase,
+  loadOlderEntries,
+  loadQueue,
+  loadRelatedCases,
+  loadRequester,
+  openCase,
+  postEntry,
+} from "./casesThunks";
 
 type Loadable = "idle" | "loading" | "loaded" | "failed";
 
@@ -32,10 +43,12 @@ export type CasesState = {
   cases: Record<string, CaseEntry>;
   /** Requester panels, by "KIND:id". */
   requesters: Record<string, RequesterEntry>;
+  /** Cases about a car or a trip, by "listing:id" or "booking:id" (support v6). */
+  related: Record<string, { cases: StaffCaseSummary[]; status: Loadable }>;
   agents: Agent[];
 };
 
-const initialState: CasesState = { queues: {}, stats: null, cases: {}, requesters: {}, agents: [] };
+const initialState: CasesState = { queues: {}, stats: null, cases: {}, requesters: {}, related: {}, agents: [] };
 
 const toError = (payload: ApiError | undefined, message: string | undefined): ApiError =>
   payload ?? { status: 0, error: "Error", message: message ?? "Something went wrong." };
@@ -133,6 +146,22 @@ const casesSlice = createSlice({
       .addCase(loadRequester.rejected, (state, { meta }) => {
         const key = requesterKey(meta.arg.kind, meta.arg.requesterId);
         state.requesters[key] = { account: null, cases: [], status: "failed" };
+      })
+      .addCase(loadRelatedCases.pending, (state, { meta }) => {
+        const key = aboutKey(meta.arg);
+        state.related[key] = { cases: state.related[key]?.cases ?? [], status: "loading" };
+      })
+      .addCase(loadRelatedCases.fulfilled, (state, { meta, payload }) => {
+        state.related[aboutKey(meta.arg)] = { cases: payload, status: "loaded" };
+      })
+      .addCase(loadRelatedCases.rejected, (state, { meta }) => {
+        const key = aboutKey(meta.arg);
+        state.related[key] = { cases: state.related[key]?.cases ?? [], status: "failed" };
+      })
+      .addCase(openCase.fulfilled, (state, { meta }) => {
+        // The car's or trip's page lists its cases again when it is opened next.
+        if (meta.arg.listingId) delete state.related[aboutKey({ listingId: meta.arg.listingId })];
+        if (meta.arg.bookingId) delete state.related[aboutKey({ bookingId: meta.arg.bookingId })];
       })
       .addCase(loadAgents.fulfilled, (state, { payload }) => {
         state.agents = payload;

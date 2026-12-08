@@ -154,7 +154,23 @@ export function CaseDetail({ caseId, agentId }: { caseId: string; agentId: strin
             onStatus={view.setStatus}
           />
           {(supportCase.trip || supportCase.tripAsOpened) && (
-            <TripCard now={supportCase.trip} asOpened={supportCase.tripAsOpened} />
+            <TripCard now={supportCase.trip} asOpened={supportCase.tripAsOpened} caseId={supportCase.id} />
+          )}
+          {supportCase.listing && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Car</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-1 text-body-sm">
+                <span className="font-medium">{supportCase.listing.carName ?? "Car"}</span>
+                <Link
+                  href={`/cars/${supportCase.listing.listingId}?case=${supportCase.id}`}
+                  className="w-fit text-primary hover:underline"
+                >
+                  Open the car
+                </Link>
+              </CardContent>
+            </Card>
           )}
           <RequesterPanel
             role={accountRole(supportCase.origin)}
@@ -183,7 +199,7 @@ export function CaseDetail({ caseId, agentId }: { caseId: string; agentId: strin
 }
 
 /** The trip as Booking sees it now (and as it was when the case was opened, when that differs). */
-function TripCard({ now, asOpened }: { now: CaseTrip | null; asOpened: CaseTrip | null }) {
+function TripCard({ now, asOpened, caseId }: { now: CaseTrip | null; asOpened: CaseTrip | null; caseId: string }) {
   const trip = now ?? asOpened;
   if (!trip) {
     return null;
@@ -208,6 +224,9 @@ function TripCard({ now, asOpened }: { now: CaseTrip | null; asOpened: CaseTrip 
           </span>
         )}
         <span className="truncate font-mono text-caption text-muted-foreground">{trip.bookingId}</span>
+        <Link href={`/trips/${trip.bookingId}?case=${caseId}`} className="w-fit text-primary hover:underline">
+          Open the trip
+        </Link>
       </CardContent>
     </Card>
   );
