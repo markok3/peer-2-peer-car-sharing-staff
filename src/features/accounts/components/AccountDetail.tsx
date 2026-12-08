@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AuditTable } from "@/features/audit";
 import { HostCars } from "@/features/cars";
 import { AccountCases } from "@/features/cases";
+import { ClaimList } from "@/features/claims";
 import { TripList } from "@/features/trips";
 import { useAccount } from "../hooks/useAccount";
 import {
@@ -205,6 +206,12 @@ export function AccountDetail({ kind, accountId, caseId, isSupervisor }: Account
           filter={kind === "HOST" ? { hostId: accountId } : { renterId: accountId }}
           emptyText={kind === "HOST" ? "Nobody has booked their cars yet." : "They haven't booked a trip."}
         />
+      </section>
+      <section aria-labelledby="account-claims" className="flex flex-col gap-3">
+        <h2 id="account-claims" className="text-h4">
+          {kind === "HOST" ? "Damage claims they filed" : "Damage claims about their trips"}
+        </h2>
+        <ClaimList about={kind === "HOST" ? { hostId: accountId } : { renterId: accountId }} />
       </section>
 
       {isSupervisor && (

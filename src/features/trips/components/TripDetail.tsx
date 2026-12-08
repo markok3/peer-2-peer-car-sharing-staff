@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { OpenCaseDialog, RelatedCases } from "@/features/cases";
+import { ClaimList } from "@/features/claims";
 import { useTrip } from "../hooks/useTrip";
 import {
   CANCELLED_BY,
@@ -231,6 +232,12 @@ export function TripDetail({ bookingId, caseId, isSupervisor }: TripDetailProps)
               Support cases about this trip
             </h2>
             <RelatedCases about={{ bookingId }} />
+          </section>
+          <section aria-labelledby="trip-claims" className="flex flex-col gap-3">
+            <h2 id="trip-claims" className="text-h4">
+              Damage claim
+            </h2>
+            <ClaimList about={{ bookingId }} />
           </section>
         </div>
       </div>
