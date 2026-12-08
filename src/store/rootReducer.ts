@@ -4,6 +4,7 @@ import { auditReducer } from "@/features/audit";
 import { carsReducer } from "@/features/cars";
 import { casesReducer } from "@/features/cases";
 import { claimsReducer } from "@/features/claims";
+import { earningsReducer } from "@/features/earnings";
 import { macrosReducer } from "@/features/macros";
 import { tripsReducer } from "@/features/trips";
 
@@ -14,6 +15,7 @@ export const rootReducer = combineReducers({
   cars: carsReducer,
   cases: casesReducer,
   claims: claimsReducer,
+  earnings: earningsReducer,
   macros: macrosReducer,
   trips: tripsReducer,
 });

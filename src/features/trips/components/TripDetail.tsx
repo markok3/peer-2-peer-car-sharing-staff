@@ -10,6 +10,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { Skeleton } from "@/components/ui/skeleton";
 import { OpenCaseDialog, RelatedCases } from "@/features/cases";
 import { ClaimList } from "@/features/claims";
+import { TripEarnings } from "@/features/earnings";
 import { useTrip } from "../hooks/useTrip";
 import {
   CANCELLED_BY,
@@ -226,6 +227,12 @@ export function TripDetail({ bookingId, caseId, isSupervisor }: TripDetailProps)
         </Card>
         <div className="flex min-w-0 flex-col gap-6">
           <PaymentCard payment={payment} />
+          <section aria-labelledby="trip-earnings" className="flex flex-col gap-3">
+            <h2 id="trip-earnings" className="text-h4">
+              Host&apos;s earnings
+            </h2>
+            <TripEarnings bookingId={bookingId} caseId={caseId} emptyText="Nothing earned: the trip wasn't charged." />
+          </section>
           <InspectionsCompare inspections={inspections} />
           <section aria-labelledby="trip-cases" className="flex flex-col gap-3">
             <h2 id="trip-cases" className="text-h4">
