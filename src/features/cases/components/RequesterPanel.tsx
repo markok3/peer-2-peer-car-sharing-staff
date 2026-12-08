@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRequesterPanel } from "../hooks/useRequesterPanel";
@@ -67,6 +69,12 @@ export function RequesterPanel({ role, accountState, kind, requesterId, name, ca
         ) : (
           <p className="text-muted-foreground">The account couldn&apos;t be loaded.</p>
         )}
+        {/* Actions on the account (suspend, terminate, reinstate) are taken there, recorded for this case. */}
+        <Button asChild variant="outline" size="sm" className="w-fit">
+          <Link href={`/accounts/${kind === "HOST" ? "hosts" : "renters"}/${requesterId}?case=${caseId}`}>
+            <UserRound /> Open account
+          </Link>
+        </Button>
         <div className="flex flex-col gap-2">
           <span className="text-caption font-medium text-muted-foreground">Other cases ({others.length})</span>
           {others.length === 0 ? (

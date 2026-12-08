@@ -9,6 +9,8 @@ declare module "next-auth" {
     accessToken?: string;
     /** Set when the access token could not be refreshed: log in again. */
     error?: "RefreshTokenError";
+    /** The staff realm's roles in the access token (`STAFF`, and `SUPERVISOR` for supervisors). */
+    roles?: string[];
     user: DefaultSession["user"];
   }
 }

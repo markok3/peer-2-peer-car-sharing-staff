@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, MessageSquareText } from "lucide-react";
+import { Inbox, MessageSquareText, ScrollText, UsersRound } from "lucide-react";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -13,17 +13,23 @@ import {
 
 const NAV = [
   { href: "/", label: "Cases", icon: Inbox, active: (path: string) => path === "/" || path.startsWith("/cases") },
+  { href: "/accounts", label: "Accounts", icon: UsersRound, active: (path: string) => path.startsWith("/accounts") },
   { href: "/macros", label: "Macros", icon: MessageSquareText, active: (path: string) => path.startsWith("/macros") },
-] as const;
+];
+
+/** Supervisors only. */
+const SUPERVISOR_NAV = [
+  { href: "/audit-log", label: "Audit log", icon: ScrollText, active: (path: string) => path.startsWith("/audit-log") },
+];
 
 /** The console's navigation; client component to highlight the current page. */
-export function StaffSidebarNav() {
+export function StaffSidebarNav({ isSupervisor }: { isSupervisor: boolean }) {
   const pathname = usePathname();
   return (
     <SidebarGroup>
       <SidebarGroupContent>
         <SidebarMenu>
-          {NAV.map(({ href, label, icon: Icon, active }) => (
+          {[...NAV, ...(isSupervisor ? SUPERVISOR_NAV : [])].map(({ href, label, icon: Icon, active }) => (
             <SidebarMenuItem key={href}>
               <SidebarMenuButton asChild isActive={active(pathname)} tooltip={label}>
                 <Link href={href}>

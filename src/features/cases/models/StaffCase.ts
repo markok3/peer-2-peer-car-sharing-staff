@@ -45,6 +45,8 @@ export type StaffCaseSummary = {
 
 /** A whole case (backend `StaffCaseResponse`): `trip` is how Booking sees it now, `tripAsOpened` the copy. */
 export type StaffCase = Omit<StaffCaseSummary, "bookingId" | "satisfactionRating"> & {
+  /** The staff member who suspended or terminated the requester: they can't reply to or take an appeal. */
+  restrictedBy: string | null;
   trip: CaseTrip | null;
   tripAsOpened: CaseTrip | null;
   awaitingReplySince: string | null;
