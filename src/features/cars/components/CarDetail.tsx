@@ -10,6 +10,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { Skeleton } from "@/components/ui/skeleton";
 import { AuditTable } from "@/features/audit";
 import { OpenCaseDialog, RelatedCases } from "@/features/cases";
+import { ClaimList } from "@/features/claims";
 import { TripList } from "@/features/trips";
 import { useCar } from "../hooks/useCar";
 import { REMOVAL_REASON, canRemove, canRestore, formatDay, formatMoney, type CarRemoval } from "../models/Car";
@@ -190,6 +191,12 @@ export function CarDetail({ listingId, caseId, isSupervisor }: CarDetailProps) {
               Damage history
             </h2>
             <DamageHistory damage={view.damage} />
+          </section>
+          <section aria-labelledby="car-claims" className="flex flex-col gap-3">
+            <h2 id="car-claims" className="text-h4">
+              Damage claims
+            </h2>
+            <ClaimList about={{ listingId }} />
           </section>
         </div>
       </div>
