@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDay, formatMoney, formatMoment, type ClaimSummary } from "../models/Claim";
+import { ClaimPaymentBadge } from "./ClaimPaymentBadge";
 import { ClaimStatusBadge } from "./ClaimStatusBadge";
 
 /** Claims as rows; the whole row opens the claim. */
@@ -35,7 +36,10 @@ export function ClaimTable({ claims }: { claims: ClaimSummary[] }) {
                 {claim.hostName} → {claim.renterName}
               </TableCell>
               <TableCell>
-                <ClaimStatusBadge status={claim.status} />
+                <div className="flex flex-wrap gap-1">
+                  <ClaimStatusBadge status={claim.status} />
+                  <ClaimPaymentBadge payment={claim.payment} />
+                </div>
               </TableCell>
               <TableCell>
                 <span className="flex flex-col">

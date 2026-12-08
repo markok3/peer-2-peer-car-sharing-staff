@@ -156,6 +156,25 @@ export function CaseDetail({ caseId, agentId }: { caseId: string; agentId: strin
           {(supportCase.trip || supportCase.tripAsOpened) && (
             <TripCard now={supportCase.trip} asOpened={supportCase.tripAsOpened} caseId={supportCase.id} />
           )}
+          {supportCase.claimId && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Damage claim</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-1 text-body-sm">
+                <span className="text-muted-foreground">
+                  This case follows the claim: each step of it is added here, and it opens for us when the claim needs
+                  a decision.
+                </span>
+                <Link
+                  href={`/claims/${supportCase.claimId}?case=${supportCase.id}`}
+                  className="w-fit text-primary hover:underline"
+                >
+                  Open the claim
+                </Link>
+              </CardContent>
+            </Card>
+          )}
           {supportCase.listing && (
             <Card>
               <CardHeader>

@@ -55,6 +55,18 @@ export const ENTRY_LABEL: Record<string, string> = {
   WITHDRAWN: "withdrew the claim",
 };
 
+/** How the renter's payment of what they owe stands (claims v2), from Payments; null while nothing is owed. */
+export type ClaimPaymentStatus = "DUE" | "PAYING" | "ACTION_REQUIRED" | "PROCESSING" | "PAID";
+export type ClaimPayment = { status: ClaimPaymentStatus; amount: number; currency: string; paidAt: string | null };
+
+export const CLAIM_PAYMENT: Record<ClaimPaymentStatus, { label: string; variant: BadgeVariant }> = {
+  DUE: { label: "Payment due", variant: "warning-soft" },
+  PAYING: { label: "Renter is paying", variant: "info-soft" },
+  ACTION_REQUIRED: { label: "Waiting for the renter's bank", variant: "info-soft" },
+  PROCESSING: { label: "Payment processing", variant: "info-soft" },
+  PAID: { label: "Paid", variant: "success-soft" },
+};
+
 export type ClaimSummary = {
   id: string;
   bookingId: string;
@@ -73,6 +85,7 @@ export type ClaimSummary = {
   filedAt: string;
   answerDueAt: string;
   lastActivityAt: string;
+  payment: ClaimPayment | null;
 };
 
 export type DamagePhoto = { thumbnailUrl: string; largeUrl: string };
@@ -137,6 +150,7 @@ export type DamageClaim = {
   canComment: boolean;
   canWithdraw: boolean;
   canDecide: boolean;
+  payment: ClaimPayment | null;
 };
 export type ClaimStats = { inReview: number; awaitingRenter: number };
 
