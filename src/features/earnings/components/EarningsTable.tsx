@@ -29,7 +29,7 @@ export function EarningsTable({ earnings, linkTo, compact = false }: EarningsTab
         <TableBody>
           {earnings.map((earning) => {
             const status = EARNING_STATUS[earning.status];
-            const claim = earning.kind === "CLAIM";
+            const claim = earning.kind !== "TRIP";
             return (
               <TableRow key={earning.id}>
                 <TableCell className="whitespace-normal">
@@ -39,7 +39,8 @@ export function EarningsTable({ earnings, linkTo, compact = false }: EarningsTab
                         href={linkTo(`/claims/${earning.claimId}`)}
                         className="font-medium text-primary hover:underline"
                       >
-                        Damage claim{compact ? "" : ` · ${earning.carName}`}
+                        {earning.kind === "DEPOSIT" ? "Damage claim, from the deposit" : "Damage claim"}
+                        {compact ? "" : ` · ${earning.carName}`}
                       </Link>
                     ) : compact ? (
                       <span className="font-medium">Trip</span>

@@ -188,8 +188,18 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
                   <dd>
                     {claim.payment.status === "PAID" && claim.payment.paidAt
                       ? `${formatMoney(claim.payment.amount, claim.payment.currency)} paid ${formatMoment(claim.payment.paidAt)}`
-                      : `${formatMoney(claim.payment.amount, claim.payment.currency)} not paid yet`}
+                      : `${formatMoney(claim.payment.due, claim.payment.currency)} not paid yet`}
                   </dd>
+                  {claim.payment.fromDeposit > 0 && (
+                    <>
+                      <dt className="text-muted-foreground">From the deposit</dt>
+                      <dd>
+                        {formatMoney(claim.payment.fromDeposit, claim.payment.currency)}
+                        {claim.payment.due > 0 &&
+                          `, by card ${formatMoney(claim.payment.due, claim.payment.currency)}`}
+                      </dd>
+                    </>
+                  )}
                   <CollectionRows payment={claim.payment} />
                 </>
               )}
