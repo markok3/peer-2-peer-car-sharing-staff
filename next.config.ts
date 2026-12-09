@@ -6,6 +6,9 @@ import type { NextConfig } from "next";
  * Keycloak realm `staff`.
  */
 const nextConfig: NextConfig = {
+  // The container image (Dockerfile) builds the self-contained server: NEXT_OUTPUT=standalone. `next dev` and
+  // `next start` are unchanged.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   turbopack: {
     rules: {
       "*.css": {
