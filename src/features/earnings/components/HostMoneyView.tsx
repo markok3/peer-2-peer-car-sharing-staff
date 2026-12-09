@@ -62,7 +62,7 @@ export function HostMoneyView({ hostId, caseId }: HostMoneyViewProps) {
         <PayoutAccountCard money={money} />
       </div>
       <div className="flex flex-col gap-2">
-        <h3 className="text-h5">Earnings</h3>
+        <h3 className="text-body-lg font-semibold">Earnings</h3>
         {money.earnings.length === 0 ? (
           <p className="text-body-sm text-muted-foreground">Nothing earned yet.</p>
         ) : (
@@ -70,7 +70,7 @@ export function HostMoneyView({ hostId, caseId }: HostMoneyViewProps) {
         )}
       </div>
       <div className="flex flex-col gap-2">
-        <h3 className="text-h5">Payouts</h3>
+        <h3 className="text-body-lg font-semibold">Payouts</h3>
         {money.payouts.length === 0 ? (
           <p className="text-body-sm text-muted-foreground">Nothing sent yet.</p>
         ) : (
@@ -143,11 +143,11 @@ function BalanceCard({ money }: { money: HostMoney }) {
         <CardTitle>Balance</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-body-sm sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-body-sm sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
           {rows.map((row) => (
             <div key={row.label}>
               <dt className="text-muted-foreground">{row.label}</dt>
-              <dd className="text-h5 tabular-nums">{formatAmount(row.value)}</dd>
+              <dd className="text-h4 tabular-nums">{formatAmount(row.value)}</dd>
               <dd className="text-caption text-muted-foreground">{row.hint}</dd>
             </div>
           ))}

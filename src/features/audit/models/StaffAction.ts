@@ -74,6 +74,22 @@ const ACTIONS: Record<string, string> = {
   "support.macros.retirement": "Retired a macro",
   "support.agents.me": "Signed in to the console",
   "audit-log.search": "Read the audit log",
+  "listings.view": "Opened a car",
+  "listings.search": "Searched cars",
+  "listings.removal": "Removed a car",
+  "listings.restoration": "Restored a car",
+  "bookings.view": "Opened a trip",
+  "bookings.cancellation": "Cancelled a trip",
+  "trip-payments.goodwill-refunds": "Gave a goodwill refund",
+  "trip-deposits.view": "Opened a trip's deposit",
+  "trip-inspections.view": "Opened a trip's inspections",
+  "claims.view": "Opened a damage claim",
+  "claims.decision": "Decided a damage claim",
+  "claims.notes": "Added a note to a damage claim",
+  "balances.hosts.view": "Opened a host's money",
+  "trip-reviews.car-review.removal": "Removed a car review",
+  "trip-reviews.renter-review.removal": "Removed a renter review",
+  "media.reprocessing": "Reprocessed images",
 };
 
 /** The action in words, or its route words when the console has no wording for it yet. */

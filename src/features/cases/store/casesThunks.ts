@@ -45,9 +45,12 @@ export const loadOlderEntries = createAppAsyncThunk(
 
 export const loadRequester = createAppAsyncThunk(
   "cases/loadRequester",
-  async ({ kind, requesterId }: { kind: RequesterKind; requesterId: string }, { rejectWithValue }) => {
+  async (
+    { kind, requesterId, caseId }: { kind: RequesterKind; requesterId: string; caseId?: string | null },
+    { rejectWithValue },
+  ) => {
     try {
-      return await unwrap(api.getRequester(kind, requesterId));
+      return await unwrap(api.getRequester(kind, requesterId, caseId ?? null));
     } catch (error) {
       return rejectWithValue(fail(error));
     }

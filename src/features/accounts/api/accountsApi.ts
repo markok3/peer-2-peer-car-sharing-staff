@@ -58,10 +58,17 @@ export async function searchAccounts(
   return callApi<AccountSearchPage>(`/v1/admin/${KIND_PATH[kind]}?${params}`);
 }
 
-/** The account, with the name of the staff member who restricted it (Support's agents). */
-export async function getAccount(kind: AccountKind, accountId: string): Promise<ApiResult<StaffAccount>> {
+/**
+ * The account, with the name of the staff member who restricted it (Support's agents). Reading it is in the staff
+ * audit log; `caseId` records it for the case staff came from.
+ */
+export async function getAccount(
+  kind: AccountKind,
+  accountId: string,
+  caseId: string | null = null,
+): Promise<ApiResult<StaffAccount>> {
   const [account, agents] = await Promise.all([
-    settle(kind, callApi<AdminAccountResponse>(accountPath(kind, accountId))),
+    settle(kind, callApi<AdminAccountResponse>(accountPath(kind, accountId), { caseId: caseId ?? undefined })),
     callApi<{ id: string; displayName: string }[]>("/v1/admin/support/agents"),
   ]);
   if (!account.ok || !account.data.restriction || !agents.ok) {
