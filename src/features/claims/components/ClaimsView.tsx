@@ -33,12 +33,12 @@ export function ClaimsView() {
         <h1 className="text-h2">Damage claims</h1>
         <p className="text-body-sm text-muted-foreground">
           Hosts claim repair costs after a trip; renters accept or dispute. Disputed and unanswered claims need your
-          decision. Settlement is arranged by support for now.
+          decision. What the renter owes comes from their deposit or is paid by card in their Resolution centre.
         </p>
       </div>
 
       <Tabs value={view.queue} onValueChange={(value) => view.show(value as ClaimQueue)}>
-        <TabsList className="h-auto flex-wrap">
+        <TabsList className="flex-wrap group-data-[orientation=horizontal]/tabs:h-auto *:h-8">
           {CLAIM_QUEUES.map((option) => (
             <TabsTrigger key={option.value} value={option.value}>
               {option.label}
