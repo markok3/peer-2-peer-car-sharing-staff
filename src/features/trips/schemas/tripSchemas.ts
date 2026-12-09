@@ -16,6 +16,25 @@ export const cancelTripSchema = z.object({
 });
 export type CancelTripInput = z.infer<typeof cancelTripSchema>;
 
+/**
+ * Extra mileage v1: what the renter owes for the extra kilometres after their dispute (0 to the whole charge), and
+ * our team's note, which both sides read.
+ */
+export const decideMileageSchema = (max: number) =>
+  z.object({
+    owedAmount: z
+      .string()
+      .trim()
+      .regex(/^\d+(\.\d{1,2})?$/, "An amount like 0, 25 or 25.50.")
+      .refine((value) => Number(value) <= max, `At most the whole charge, ${max.toFixed(2)}.`),
+    note: z
+      .string()
+      .trim()
+      .min(10, "Tell both sides in a sentence what the photos showed.")
+      .max(2000, "At most 2,000 characters."),
+  });
+export type DecideMileageInput = z.infer<ReturnType<typeof decideMileageSchema>>;
+
 /** A goodwill refund: how much, and why (for the trip's record, not sent to the renter). */
 export const goodwillSchema = (max: number) =>
   z.object({

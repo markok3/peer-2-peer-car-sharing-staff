@@ -6,6 +6,7 @@ import {
   filterKey,
   loadTrip,
   loadTripList,
+  decideMileageDispute,
   refundGoodwill,
   searchTrips,
   type TripQuery,
@@ -94,6 +95,9 @@ const tripsSlice = createSlice({
         state.lists = {};
       })
       .addCase(refundGoodwill.fulfilled, (state, { meta, payload }) => {
+        state.trips[meta.arg.bookingId] = { trip: payload, status: "loaded", error: null };
+      })
+      .addCase(decideMileageDispute.fulfilled, (state, { meta, payload }) => {
         state.trips[meta.arg.bookingId] = { trip: payload, status: "loaded", error: null };
       });
   },
