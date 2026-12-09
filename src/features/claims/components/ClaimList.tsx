@@ -22,7 +22,7 @@ export function ClaimList({ about }: { about: ClaimsAbout }) {
   }
   if (view.claims.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="gap-3 border md:p-6">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <FileWarning />

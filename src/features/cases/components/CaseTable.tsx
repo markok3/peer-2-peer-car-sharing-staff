@@ -19,7 +19,7 @@ export function CaseTable({ cases, showDue = true }: { cases: StaffCaseSummary[]
             <TableHead>Case</TableHead>
             <TableHead className="hidden md:table-cell">Account</TableHead>
             <TableHead className="w-28">Status</TableHead>
-            <TableHead className="hidden lg:table-cell">Assignee</TableHead>
+            <TableHead className="hidden xl:table-cell">Assignee</TableHead>
             {showDue && <TableHead className="w-32">Reply due</TableHead>}
             <TableHead className="hidden w-36 xl:table-cell">Activity</TableHead>
           </TableRow>
@@ -30,7 +30,7 @@ export function CaseTable({ cases, showDue = true }: { cases: StaffCaseSummary[]
               <TableCell>
                 <PriorityBadge priority={row.priority} />
               </TableCell>
-              <TableCell className="max-w-md">
+              <TableCell className="w-full max-w-0">
                 <Link href={`/cases/${row.id}`} className="flex flex-col gap-0.5 after:absolute after:inset-0">
                   <span className="flex items-center gap-1.5 truncate font-medium">
                     {row.internal && <Bot className="size-4 shrink-0 text-muted-foreground" aria-label="Internal" />}
@@ -61,7 +61,7 @@ export function CaseTable({ cases, showDue = true }: { cases: StaffCaseSummary[]
               <TableCell>
                 <StatusBadge status={row.status} />
               </TableCell>
-              <TableCell className="hidden text-muted-foreground lg:table-cell">
+              <TableCell className="hidden text-muted-foreground xl:table-cell">
                 {row.assigneeName ?? "Nobody"}
               </TableCell>
               {showDue && (

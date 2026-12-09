@@ -105,7 +105,7 @@ export function EntryComposer({ caseId, notesOnlyBecause, requesterName }: Entry
             control={composer.form.control}
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger className="w-56" aria-label="After sending, set the case to">
+                <SelectTrigger className="w-48 xl:w-56" aria-label="After sending, set the case to">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

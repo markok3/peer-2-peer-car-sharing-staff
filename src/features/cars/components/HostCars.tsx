@@ -14,7 +14,7 @@ export function HostCars({ hostId }: { hostId: string }) {
   }
   if (view.cars.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="gap-3 border md:p-6">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Car />

@@ -7,7 +7,7 @@ import { formatDay, type CarDamage } from "../models/Car";
 export function DamageHistory({ damage }: { damage: CarDamage[] }) {
   if (damage.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="gap-3 border md:p-6">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Wrench />
