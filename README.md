@@ -30,11 +30,11 @@ Log in with a staff account of the `staff` realm (seeded locally: `admin@example
 
 ## Run in the local Kubernetes cluster
 
-The backend repo's `deploy/k8s/staff` chart runs this app as the image `carsharing/staff` (`Dockerfile`, standalone
+The `charts/staff` chart of the gitops repository (`../peer-2-peer-car-sharing-gitops`) runs this app as the image `carsharing/staff` (`Dockerfile`, standalone
 server on 3001) on its own address, `global.staffPublicUrl` (locally http://staff.localhost:8070). Nothing about the
 cluster is built into the image: the chart gives it `API_INTERNAL_BASE_URL` (the gateway), Keycloak's addresses,
-`AUTH_URL` and the secrets at run time. Build it with `docker build -t carsharing/staff .`; the backend's
-`deploy/k8s/README.md` has the rest.
+`AUTH_URL` and the secrets at run time. Build it with `docker build -t carsharing/staff .`; the gitops
+repository's README has the rest (Argo CD deploys from it).
 
 ## Check a change
 
