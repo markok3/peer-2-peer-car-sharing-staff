@@ -1,6 +1,13 @@
 import { env } from "@/config/env";
 import type { ApiError } from "@/models/ApiError";
 
+/**
+ * Where this server reaches the API. Every call runs on the server (server actions), so in a container the address
+ * is a run-time setting (API_INTERNAL_BASE_URL: the gateway's Service in Kubernetes). NEXT_PUBLIC_API_BASE_URL, which
+ * a build fixes, is the fallback for `next dev`.
+ */
+const apiBaseUrl = (process.env.API_INTERNAL_BASE_URL ?? env.apiBaseUrl).replace(/\/+$/, "");
+
 type RequestOptions = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
@@ -29,7 +36,7 @@ export async function httpClient<T>(path: string, options: RequestOptions = {}):
 
   let response: Response;
   try {
-    response = await fetch(`${env.apiBaseUrl}${path}`, {
+    response = await fetch(`${apiBaseUrl}${path}`, {
       method: options.method ?? "GET",
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),

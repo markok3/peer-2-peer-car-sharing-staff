@@ -1,0 +1,10 @@
+# Kept out of the image build: dependencies and builds made on the host, local settings and secrets, other projects.
+node_modules
+.next
+.env
+.env*.local
+.git
+.idea
+.claude
+design-system
+*.tsbuildinfo
