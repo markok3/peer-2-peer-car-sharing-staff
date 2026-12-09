@@ -1,4 +1,4 @@
-# The staff console as a container image, for Kubernetes (the backend repo's deploy/k8s/staff chart).
+# The staff console as a container image, for Kubernetes (chart charts/staff in the peer-2-peer-car-sharing-gitops repo).
 #   docker build -t carsharing/staff .
 # Every API call runs on this server, so nothing about the cluster is built in: where it reaches the API and Keycloak,
 # its public address and the client secret come from the environment at run time (see .env.example).
