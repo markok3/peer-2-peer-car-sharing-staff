@@ -24,7 +24,7 @@ function Photo({ photo }: { photo: InspectionPhoto | undefined }) {
 function Summary({ title, inspection }: { title: string; inspection: Inspection | undefined }) {
   return (
     <div className="flex flex-col gap-1 text-body-sm">
-      <span className="flex items-center gap-2 font-medium">
+      <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
         {title}
         {inspection ? (
           <Badge variant={inspection.status === "COMPLETED" ? "success-soft" : "warning-soft"}>
@@ -67,7 +67,7 @@ export function InspectionsCompare({ inspections }: { inspections: Inspection[] 
         <CardTitle>Inspections</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-cols-[6rem_1fr_1fr] gap-3">
+        <div className="grid grid-cols-[6rem_minmax(0,14rem)_minmax(0,14rem)] gap-3">
           <span />
           <Summary title="Check-in" inspection={checkIn} />
           <Summary title="Check-out" inspection={checkOut} />

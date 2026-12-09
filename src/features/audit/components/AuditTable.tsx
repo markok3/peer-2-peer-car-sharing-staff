@@ -79,10 +79,10 @@ export function AuditTable({ filter, compact = false }: { filter: AuditFilter; c
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-40">When</TableHead>
-              <TableHead className="w-40">Who</TableHead>
+              <TableHead>When</TableHead>
+              <TableHead>Who</TableHead>
               <TableHead>What</TableHead>
-              {!compact && <TableHead className="hidden lg:table-cell">About</TableHead>}
+              {!compact && <TableHead className="hidden xl:table-cell">About</TableHead>}
               <TableHead className="hidden w-28 md:table-cell">Case</TableHead>
               <TableHead className="w-20 text-right">Result</TableHead>
             </TableRow>
@@ -117,7 +117,7 @@ export function AuditTable({ filter, compact = false }: { filter: AuditFilter; c
                     </div>
                   </TableCell>
                   {!compact && (
-                    <TableCell className="hidden max-w-48 truncate text-caption lg:table-cell">
+                    <TableCell className="hidden max-w-48 truncate text-caption xl:table-cell">
                       {href ? (
                         <Link href={href} className="text-primary hover:underline">
                           {action.targetKind} · {action.targetId?.slice(0, 8)}

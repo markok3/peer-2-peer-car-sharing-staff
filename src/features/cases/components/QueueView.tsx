@@ -30,7 +30,7 @@ export function QueueView({ queue }: { queue: CaseQueue }) {
       <StatsStrip stats={view.stats} />
 
       <Tabs value={queue}>
-        <TabsList className="h-auto flex-wrap">
+        <TabsList className="flex-wrap group-data-[orientation=horizontal]/tabs:h-auto *:h-8">
           {QUEUES.map((option) => (
             <TabsTrigger key={option.value} value={option.value} asChild>
               <Link href={`/?queue=${option.value}`}>{option.label}</Link>

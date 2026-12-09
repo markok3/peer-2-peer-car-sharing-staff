@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { SupportStats } from "../models/StaffCase";
 
-type Tile = { label: string; value: string; tone?: "danger" | "warning" };
+type Tile = { label: string; value: string; note?: string; tone?: "danger" | "warning" };
 
 /** The numbers at the top of the queues: what is open by priority, overdue, unassigned, and CSAT of 30 days. */
 export function StatsStrip({ stats }: { stats: SupportStats | null }) {
@@ -17,8 +17,9 @@ export function StatsStrip({ stats }: { stats: SupportStats | null }) {
     { label: "Unassigned", value: String(stats.unassigned) },
     { label: "Mine", value: String(stats.mine) },
     {
-      label: `Satisfaction, 30 days (${stats.satisfactionCount})`,
-      value: stats.satisfactionAverage === null ? "No ratings" : `${stats.satisfactionAverage.toFixed(1)} / 5`,
+      label: "Satisfaction",
+      value: stats.satisfactionAverage === null ? "None yet" : `${stats.satisfactionAverage.toFixed(1)} / 5`,
+      note: `${stats.satisfactionCount} ${stats.satisfactionCount === 1 ? "rating" : "ratings"} in 30 days`,
     },
   ];
   return (
@@ -26,7 +27,7 @@ export function StatsStrip({ stats }: { stats: SupportStats | null }) {
       {tiles.map((tile) => (
         <Card key={tile.label} className="py-4">
           <CardContent className="flex flex-col gap-1 px-4">
-            <span className="text-caption text-muted-foreground">{tile.label}</span>
+            <span className="truncate text-caption text-muted-foreground">{tile.label}</span>
             <span
               className={cn(
                 "text-h3 tabular-nums",
@@ -36,6 +37,7 @@ export function StatsStrip({ stats }: { stats: SupportStats | null }) {
             >
               {tile.value}
             </span>
+            {tile.note && <span className="text-caption text-muted-foreground">{tile.note}</span>}
           </CardContent>
         </Card>
       ))}
