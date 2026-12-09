@@ -7,7 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRequesterPanel } from "../hooks/useRequesterPanel";
-import { ACCOUNT_STATE, KIND, type RequesterAccountState, type RequesterKind } from "../models/caseEnums";
+import {
+  ACCOUNT_STATE,
+  KIND,
+  accountStatusLabel,
+  type RequesterAccountState,
+  type RequesterKind,
+} from "../models/caseEnums";
 import { formatWhen } from "../models/time";
 import { StatusBadge } from "./CaseBadges";
 
@@ -23,7 +29,7 @@ type RequesterPanelProps = {
 
 /** The account the case concerns, as Renters or Hosts have it now, and its other cases. */
 export function RequesterPanel({ role, accountState, kind, requesterId, name, caseId }: RequesterPanelProps) {
-  const view = useRequesterPanel(kind, requesterId);
+  const view = useRequesterPanel(kind, requesterId, caseId);
   const others = view.cases.filter((other) => other.id !== caseId);
   return (
     <Card>
@@ -50,7 +56,7 @@ export function RequesterPanel({ role, accountState, kind, requesterId, name, ca
             <dt className="text-muted-foreground">Email</dt>
             <dd className="truncate">{view.account.email ?? "None"}</dd>
             <dt className="text-muted-foreground">Account</dt>
-            <dd>{view.account.status}</dd>
+            <dd>{accountStatusLabel(view.account.status)}</dd>
             {view.account.licenseVerified !== undefined && (
               <>
                 <dt className="text-muted-foreground">License</dt>

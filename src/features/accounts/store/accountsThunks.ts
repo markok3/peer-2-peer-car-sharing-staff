@@ -22,9 +22,12 @@ export const searchAccounts = createAppAsyncThunk(
 
 export const loadAccount = createAppAsyncThunk(
   "accounts/load",
-  async ({ kind, accountId }: { kind: AccountKind; accountId: string }, { rejectWithValue }) => {
+  async (
+    { kind, accountId, caseId }: { kind: AccountKind; accountId: string; caseId?: string | null },
+    { rejectWithValue },
+  ) => {
     try {
-      return await unwrap(api.getAccount(kind, accountId));
+      return await unwrap(api.getAccount(kind, accountId, caseId ?? null));
     } catch (error) {
       return rejectWithValue(fail(error));
     }

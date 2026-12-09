@@ -57,16 +57,20 @@ export async function getOlderEntries(caseId: string, before: number) {
   return callApi<StaffEntryPage>(`${casePath(caseId)}/entries?before=${before}`);
 }
 
-/** The requester's account and their other cases, for the side panel. */
+/**
+ * The requester's account and their other cases, for the side panel. Reading the account is in the staff audit log;
+ * `caseId` records it for the case staff read it for.
+ */
 export async function getRequester(
   kind: RequesterKind,
   requesterId: string,
+  caseId: string | null = null,
 ): Promise<ApiResult<{ account: RequesterAccount | null; cases: StaffCaseSummary[] }>> {
   const path = kind === "HOST" ? "/v1/admin/hosts/" : "/v1/admin/renters/";
   const [account, cases] = await Promise.all([
     callApi<
       RequesterAccount & { driverLicense?: { verified?: boolean } | null; licenseCheck?: { status?: string } | null }
-    >(`${path}${encodeURIComponent(requesterId)}`),
+    >(`${path}${encodeURIComponent(requesterId)}`, { caseId: caseId ?? undefined }),
     callApi<StaffCaseSummary[]>(
       `/v1/admin/support/cases?requesterKind=${kind}&requesterId=${encodeURIComponent(requesterId)}`,
     ),
