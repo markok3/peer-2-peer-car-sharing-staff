@@ -68,6 +68,16 @@ export const ACCOUNT_STATE: Record<RequesterAccountState, string> = {
   CLOSED: "Account closed",
 };
 
+/** The account's status as Renters or Hosts report it (`RenterStatus` / `HostStatus`), in words. */
+const ACCOUNT_STATUS: Record<string, string> = {
+  ONBOARDING: "Onboarding",
+  ACTIVE: "Active",
+  SUSPENDED: "Suspended",
+  TERMINATED: "Terminated",
+  CLOSED: "Closed by owner",
+};
+export const accountStatusLabel = (status: string) => ACCOUNT_STATUS[status] ?? status;
+
 /**
  * The account a case concerns: its "requester" when they opened it, otherwise the account it is "about" (cases staff
  * or the system opened).
