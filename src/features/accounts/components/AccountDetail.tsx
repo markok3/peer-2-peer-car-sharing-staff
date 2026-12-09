@@ -44,7 +44,7 @@ const formatDate = (iso: string) =>
  * (suspend, reinstate; terminate for supervisors), their cases and, for supervisors, what staff did with it.
  */
 export function AccountDetail({ kind, accountId, caseId, isSupervisor }: AccountDetailProps) {
-  const view = useAccount(kind, accountId);
+  const view = useAccount(kind, accountId, caseId);
   const back = (
     <Button asChild variant="ghost" size="sm" className="w-fit">
       <Link href={caseId ? `/cases/${caseId}` : "/accounts"}>

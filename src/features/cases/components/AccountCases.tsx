@@ -15,7 +15,7 @@ export function AccountCases({ kind, accountId }: { kind: RequesterKind; account
   }
   if (view.cases.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="gap-3 border md:p-6">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Inbox />

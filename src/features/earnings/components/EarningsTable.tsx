@@ -19,11 +19,11 @@ export function EarningsTable({ earnings, linkTo, compact = false }: EarningsTab
         <TableHeader>
           <TableRow>
             <TableHead>{compact ? "For" : "Trip"}</TableHead>
-            <TableHead className="w-28">Paid</TableHead>
-            <TableHead className="hidden w-28 md:table-cell">Fee</TableHead>
-            <TableHead className="hidden w-28 md:table-cell">Refunded</TableHead>
-            <TableHead className="w-28">Host gets</TableHead>
-            <TableHead className="w-40">Status</TableHead>
+            <TableHead>Paid</TableHead>
+            <TableHead className="hidden md:table-cell">Fee</TableHead>
+            <TableHead className="hidden md:table-cell">Refunded</TableHead>
+            <TableHead>Host gets</TableHead>
+            <TableHead className="w-32">Status</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

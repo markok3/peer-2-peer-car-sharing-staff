@@ -91,7 +91,7 @@ export function CaseDetail({ caseId, agentId }: { caseId: string; agentId: strin
   const supportCase = view.supportCase;
   const items = entryThreadItems(view.entries);
   return (
-    <div className="grid gap-4 lg:h-[calc(100dvh-8rem)] lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-6">
+    <div className="grid gap-4 lg:h-[calc(100dvh-8rem)] lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-6">
       <section
         aria-label="Conversation"
         className="flex h-[80dvh] min-h-[28rem] min-w-0 flex-col overflow-hidden rounded-xl border bg-card lg:h-full"
@@ -315,7 +315,7 @@ export function CaseDetailSkeleton() {
     <div className="flex flex-col gap-6" role="status" aria-label="Loading the case">
       <Skeleton className="h-8 w-24" />
       <Skeleton className="h-8 w-2/3" />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex flex-col gap-4 rounded-xl border p-4">
           <Skeleton className="h-16 w-2/3 rounded-2xl" />
           <Skeleton className="ml-auto h-20 w-2/3 rounded-2xl" />
