@@ -84,7 +84,7 @@ export function ClaimDetail({ claimId, caseId }: ClaimDetailProps) {
   return (
     <div className="flex flex-col gap-6">
       {back}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap gap-2">
             <ClaimStatusBadge status={claim.status} />
