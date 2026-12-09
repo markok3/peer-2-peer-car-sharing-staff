@@ -5,13 +5,14 @@ import { callApi } from "@/lib/api/serverApi";
 import type {
   BookingStatus,
   Inspection,
+  StaffMileageCharge,
   StaffTrip,
   Trip,
   TripDeposit,
   TripPayment,
   TripSearchPage,
 } from "../models/Trip";
-import type { CancelTripInput, GoodwillInput } from "../schemas/tripSchemas";
+import type { CancelTripInput, DecideMileageInput, GoodwillInput } from "../schemas/tripSchemas";
 
 // Booking's, Payments' and Inspections' staff endpoints (STAFF): `/v1/admin/bookings/**`, `/v1/admin/trip-payments`,
 // `/v1/admin/trip-inspections/{bookingId}`. A case id, when the action is taken for a case, goes to the audit log.
@@ -49,10 +50,11 @@ const withNames = (payment: TripPayment | undefined, agents: Agent[]): TripPayme
 /** The trip, its payment and both inspections, in one round trip. */
 export async function getTrip(bookingId: string): Promise<ApiResult<StaffTrip>> {
   const id = encodeURIComponent(bookingId);
-  const [booking, payments, deposit, inspections, agents] = await Promise.all([
+  const [booking, payments, deposit, mileage, inspections, agents] = await Promise.all([
     callApi<StaffBookingResponse>(`/v1/admin/bookings/${id}`),
     callApi<TripPayment[]>(`/v1/admin/trip-payments?bookingId=${id}`),
     callApi<TripDeposit | null>(`/v1/admin/trip-deposits/${id}`),
+    callApi<StaffMileageCharge>(`/v1/admin/mileage-charges/${id}`),
     callApi<Inspection[]>(`/v1/admin/trip-inspections/${id}`),
     callApi<Agent[]>("/v1/admin/support/agents"),
   ]);
@@ -66,6 +68,7 @@ export async function getTrip(bookingId: string): Promise<ApiResult<StaffTrip>> 
       answeredAt: booking.data.answeredAt,
       payment: payments.ok ? withNames(payments.data[0], agents.ok ? agents.data : []) : null,
       deposit: deposit.ok ? (deposit.data ?? null) : null,
+      mileage: mileage.ok ? (mileage.data ?? null) : null,
       inspections: inspections.ok ? inspections.data : [],
     },
   };
@@ -75,6 +78,15 @@ export async function cancelTrip(bookingId: string, input: CancelTripInput, case
   return callApi<StaffBookingResponse>(`/v1/admin/bookings/${encodeURIComponent(bookingId)}/cancellation`, {
     method: "POST",
     body: { reason: input.reason, message: input.message.trim() || null },
+    caseId: caseId ?? undefined,
+  });
+}
+
+/** Extra mileage v1: decides the renter's dispute; anything paid above `owedAmount` goes back to their card. */
+export async function decideMileageDispute(bookingId: string, input: DecideMileageInput, caseId: string | null) {
+  return callApi<StaffMileageCharge>(`/v1/admin/mileage-charges/${encodeURIComponent(bookingId)}/decision`, {
+    method: "POST",
+    body: { owedAmount: Number(input.owedAmount), note: input.note.trim(), caseId },
     caseId: caseId ?? undefined,
   });
 }

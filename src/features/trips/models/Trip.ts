@@ -137,7 +137,50 @@ export type StaffTrip = {
   payment: TripPayment | null;
   /** Security deposit v1: null when the car asked for none. */
   deposit: TripDeposit | null;
+  /** Extra mileage v1: null when the trip stayed within its kilometres (or had no limit). */
+  mileage: StaffMileageCharge | null;
   inspections: Inspection[];
+};
+
+/**
+ * A trip's extra kilometres (Payments' `StaffMileageChargeResponse`, extra mileage v1): the odometer readings, the
+ * charge, how it was paid, and the renter's dispute our team decides.
+ */
+export type StaffMileageCharge = {
+  charge: {
+    bookingId: string;
+    status: "DUE" | "PAYING" | "ACTION_REQUIRED" | "PROCESSING" | "PAID" | "WAIVED";
+    pickUpOdometerKm: number;
+    returnOdometerKm: number;
+    drivenKm: number;
+    includedKm: number;
+    extraKm: number;
+    feePerKm: Amount;
+    amount: Amount;
+    owed: Amount;
+    due: Amount;
+    paid: Amount;
+    cardBrand: string | null;
+    cardLast4: string | null;
+    lastFailure: string | null;
+    openedAt: string;
+    paidAt: string | null;
+    automatic: boolean;
+    disputable: boolean;
+    disputeUntil: string;
+    dispute: {
+      status: "OPEN" | "UPHELD" | "REDUCED" | "CANCELLED";
+      reason: string;
+      disputedAt: string;
+      note: string | null;
+      decidedAt: string | null;
+    } | null;
+    refund: { amount: Amount; status: "PENDING" | "SUCCEEDED" | "FAILED"; refundedAt: string | null } | null;
+  };
+  attempts: number;
+  autoChargeAllowed: boolean;
+  decidedBy: string | null;
+  refundFailure: string | null;
 };
 
 /** A trip's security deposit (Payments' `SecurityDepositResponse`, security deposit v1). */

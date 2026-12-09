@@ -7,8 +7,15 @@ import { toast } from "sonner";
 import { applyServerErrors } from "@/lib/forms/applyServerErrors";
 import type { ApiError } from "@/models/ApiError";
 import { useAppDispatch } from "@/store/hooks";
-import { cancelTripSchema, goodwillSchema, type CancelTripInput, type GoodwillInput } from "../schemas/tripSchemas";
-import { cancelTrip, refundGoodwill } from "../store/tripsThunks";
+import {
+  cancelTripSchema,
+  decideMileageSchema,
+  goodwillSchema,
+  type CancelTripInput,
+  type DecideMileageInput,
+  type GoodwillInput,
+} from "../schemas/tripSchemas";
+import { cancelTrip, decideMileageDispute, refundGoodwill } from "../store/tripsThunks";
 
 type Target = { bookingId: string; caseId: string | null };
 
@@ -66,6 +73,37 @@ export function useGoodwillForm(target: Target & { paymentId: string; max: numbe
     try {
       await dispatch(refundGoodwill({ ...target, input })).unwrap();
       toast.success("Refund sent to the renter's card.");
+      setOpen(false);
+    } catch (error) {
+      applyServerErrors(form, error);
+      setErrorMessage((error as ApiError).message ?? "That didn't work.");
+    }
+  });
+
+  return { form, onSubmit, open, onOpenChange, errorMessage, saving: form.formState.isSubmitting };
+}
+
+/** Extra mileage v1: decides the renter's dispute of the extra kilometres; any refund goes to their card at once. */
+export function useDecideMileageForm(target: Target & { max: number }) {
+  const dispatch = useAppDispatch();
+  const [open, setOpen] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const empty = { owedAmount: target.max.toFixed(2), note: "" };
+  const form = useForm<DecideMileageInput>({ resolver: zodResolver(decideMileageSchema(target.max)), defaultValues: empty });
+
+  const onOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (next) {
+      form.reset(empty);
+      setErrorMessage(null);
+    }
+  };
+
+  const onSubmit = form.handleSubmit(async (input) => {
+    setErrorMessage(null);
+    try {
+      await dispatch(decideMileageDispute({ bookingId: target.bookingId, caseId: target.caseId, input })).unwrap();
+      toast.success("Decided. Both sides were emailed; any refund is on its way to the renter's card.");
       setOpen(false);
     } catch (error) {
       applyServerErrors(form, error);
