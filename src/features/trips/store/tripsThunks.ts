@@ -3,7 +3,7 @@ import type { ApiError } from "@/models/ApiError";
 import { createAppAsyncThunk } from "@/store/createAppAsyncThunk";
 import * as api from "../api/tripsApi";
 import type { BookingStatus } from "../models/Trip";
-import type { CancelTripInput, GoodwillInput } from "../schemas/tripSchemas";
+import type { CancelTripInput, DecideMileageInput, GoodwillInput } from "../schemas/tripSchemas";
 
 const fail = (error: unknown) => error as ApiError;
 
@@ -50,6 +50,18 @@ export const cancelTrip = createAppAsyncThunk(
   async ({ bookingId, caseId, input }: ActionArgs & { input: CancelTripInput }, { rejectWithValue }) => {
     try {
       await unwrap(api.cancelTrip(bookingId, input, caseId));
+      return await unwrap(api.getTrip(bookingId));
+    } catch (error) {
+      return rejectWithValue(fail(error));
+    }
+  },
+);
+
+export const decideMileageDispute = createAppAsyncThunk(
+  "trips/decideMileage",
+  async ({ bookingId, caseId, input }: ActionArgs & { input: DecideMileageInput }, { rejectWithValue }) => {
+    try {
+      await unwrap(api.decideMileageDispute(bookingId, input, caseId));
       return await unwrap(api.getTrip(bookingId));
     } catch (error) {
       return rejectWithValue(fail(error));
