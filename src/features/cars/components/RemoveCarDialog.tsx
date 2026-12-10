@@ -33,8 +33,9 @@ export function RemoveCarDialog({ listingId, caseId, carName, trigger }: RemoveC
         <DialogHeader>
           <DialogTitle>Remove the {carName}?</DialogTitle>
           <DialogDescription>
-            Renters can no longer find or book it and the host can&apos;t list it again until we restore it. Trips
-            already booked stay: cancel them one by one if they shouldn&apos;t happen.
+            Renters can no longer find or book it and the host can&apos;t list it again until we restore it. Its
+            upcoming confirmed trips are cancelled by us with a full refund, and both sides are emailed. A car that is
+            out on a trip can&apos;t be removed until the renter returns it.
           </DialogDescription>
         </DialogHeader>
         <form noValidate onSubmit={view.onSubmit} id={formId}>

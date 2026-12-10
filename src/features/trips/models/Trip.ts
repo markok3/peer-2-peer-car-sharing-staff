@@ -37,6 +37,7 @@ const CANCEL_REASON_LABEL: Record<string, string> = {
   ...SUPPORT_CANCEL_REASON,
   PERSONAL_REASONS: "Personal reasons",
   PLANS_CHANGED: "Plans changed",
+  CAR_DELISTED: "The host delisted the car",
 };
 export const cancelReasonLabel = (reason: string | null) => (reason ? (CANCEL_REASON_LABEL[reason] ?? reason) : null);
 
