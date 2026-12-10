@@ -195,3 +195,18 @@ topic; retired macros are kept (no deletes) but not offered in the picker.
 Real-time updates (polling is enough for a small team), keyboard shortcuts beyond Ctrl/⌘+Enter, bulk actions, views
 per team, staff roles beyond STAFF and SUPERVISOR, attachments other than photos, a staff OTP
 requirement (configure it in the staff realm before production).
+
+## Commits and releases (CI/CD)
+
+Design: `../peer-2-peer-car-sharing/docs/architecture/migration-step-12-kubernetes-v7-ci-cd-release-please-and-ghcr.md`.
+
+- **Every commit message is a Conventional Commit** (`commitlint.config.mjs`, checked by `.github/workflows/ci.yml`):
+  `feat` releases a minor version, `fix` / `perf` a patch, `feat!:` or a `BREAKING CHANGE:` footer a major; `docs`,
+  `chore`, `refactor`, `build`, `ci`, `style`, `test` release nothing. The scope is the feature when it helps
+  (`feat(support): photos in replies`). Local merge commits stay `Merge: <what>`.
+- **CI** (`ci.yml`, pull requests and pushes to `main`): commit messages, `npm run lint`, `npm run build`.
+- **Releases** (`release.yml`): release-please keeps a Release PR with the next version (`package.json`) and
+  `CHANGELOG.md` (never edit those by hand); merging it tags `staff-v<version>`, builds the Dockerfile's image
+  `ghcr.io/markok3/carsharing-staff:<version>` and `:<version>-<short sha>` and commits the second tag to the GitOps
+  repository (`environments/local/images.yaml`, global.imageTags.staff), which Argo CD deploys. "Run workflow" builds
+  the current version by hand.
